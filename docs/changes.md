@@ -30,14 +30,16 @@ Forecloses: shipping this change from the previously vulnerable Next patch.
 ## 2026-11-30 — Model API examples cannot look like saved credentials
 
 Changed: the endpoint hint uses the reserved `.example` domain, the key field
-has a localized paste instruction, and a gateway timeout explicitly says the
-connection was not confirmed and the saved state should be checked.
+has a localized paste instruction, and timeout feedback follows the operation:
+Test reports an incomplete check, Save preserves the draft and says persistence
+is unconfirmed, status reads stay distinct, and Remove reports its own outcome.
 
 Why: realistic-looking placeholders are easy to mistake for entered settings,
-while a generic connection failure obscures whether a slow check saved anything.
+and a gateway 504 does not identify which layer timed out or whether a mutation
+completed.
 
-Forecloses: live-looking hosts or key-shaped text as form hints, and treating a
-gateway timeout as a confirmed save.
+Forecloses: live-looking hosts or key-shaped text as form hints, treating every
+504 as a provider-check timeout, and presenting an uncertain Save as successful.
 
 ## 2026-11-02 — passage controls follow bounded camera zoom
 

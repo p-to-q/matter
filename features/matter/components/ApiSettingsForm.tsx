@@ -109,11 +109,11 @@ export const API_SETTINGS_COPY: Readonly<Record<CanvasLanguage, ApiSettingsCopy>
     resetting: "Resetting…",
     unavailable: "Saving Model API access is unavailable here.",
     busy: "Matter is busy. Try again shortly.",
-    timedOut: "The connection check timed out. Saved state is unconfirmed; reopen these settings before retrying.",
-    failed: "Could not connect. Check the address and key.",
+    timedOut: "The connection check timed out. Try the test again when the service is available.",
+    failed: "Request failed. Check your settings and try again.",
     saveSuperseded: "Another Model API action changed the saved access. Your draft is still here.",
-    saveUnconfirmed: "The provider was verified, but the saved state could not be confirmed. Reopen this page to check.",
-    removeUnconfirmed: "Removal could not be confirmed. Your draft is still here.",
+    saveUnconfirmed: "The save result could not be confirmed. Your draft is still here; check the saved setting before trying again.",
+    removeUnconfirmed: "Removal could not be confirmed. Your draft is still here; check the saved state before retrying.",
     statusFailed: "Could not read the saved setting. You can still edit it.",
     privacy: "The key stays as an encrypted browser credential for 30 days. Model features try this address first; if it cannot answer, Matter may use its managed service.",
   }),
@@ -145,11 +145,11 @@ export const API_SETTINGS_COPY: Readonly<Record<CanvasLanguage, ApiSettingsCopy>
     resetting: "重置中…",
     unavailable: "此处暂时无法保存模型 API。",
     busy: "Matter 暂时繁忙，请稍后重试。",
-    timedOut: "连接校验超时，保存状态尚未确认；请重新打开模型 API 设置检查后再重试。",
-    failed: "无法连接，请检查地址与 Key。",
+    timedOut: "连接校验超时。服务恢复后可以重新测试。",
+    failed: "请求失败。请检查设置后重试。",
     saveSuperseded: "另一项模型 API 操作已更改保存状态；当前填写内容仍保留。",
-    saveUnconfirmed: "接口已验证，但未能确认最终保存状态。请重新打开此页查看。",
-    removeUnconfirmed: "未能确认移除结果；当前填写内容仍保留。",
+    saveUnconfirmed: "无法确认保存结果；当前填写内容仍保留。请先检查已保存设置，再决定是否重试。",
+    removeUnconfirmed: "未能确认移除结果；当前填写内容仍保留。请先检查已保存状态，再决定是否重试。",
     statusFailed: "暂时无法读取已保存设置，仍可继续编辑。",
     privacy: "Key 以加密凭据在此浏览器保留 30 天。模型功能会优先使用上述地址；无法完成时，Matter 可能改用托管服务。",
   }),
@@ -181,11 +181,11 @@ export const API_SETTINGS_COPY: Readonly<Record<CanvasLanguage, ApiSettingsCopy>
     resetting: "重設中…",
     unavailable: "此處暫時無法儲存模型 API。",
     busy: "Matter 暫時忙碌，請稍後再試。",
-    timedOut: "連線驗證逾時，儲存狀態尚未確認；請重新開啟模型 API 設定檢查後再重試。",
-    failed: "無法連線，請檢查位址與 Key。",
+    timedOut: "連線驗證逾時。服務恢復後可以重新測試。",
+    failed: "請求失敗。請檢查設定後再試一次。",
     saveSuperseded: "另一項模型 API 操作已變更儲存狀態；目前填寫內容仍保留。",
-    saveUnconfirmed: "介面已驗證，但無法確認最終儲存狀態。請重新開啟此頁查看。",
-    removeUnconfirmed: "無法確認移除結果；目前填寫內容仍保留。",
+    saveUnconfirmed: "無法確認儲存結果；目前填寫內容仍保留。請先檢查已儲存設定，再決定是否重試。",
+    removeUnconfirmed: "無法確認移除結果；目前填寫內容仍保留。請先檢查已儲存狀態，再決定是否重試。",
     statusFailed: "暫時無法讀取已儲存設定，仍可繼續編輯。",
     privacy: "Key 會以加密憑據在此瀏覽器保留 30 天。模型功能會優先使用上述位址；無法完成時，Matter 可能改用託管服務。",
   }),
@@ -217,11 +217,11 @@ export const API_SETTINGS_COPY: Readonly<Record<CanvasLanguage, ApiSettingsCopy>
     resetting: "リセット中…",
     unavailable: "ここではモデル API を保存できません。",
     busy: "Matter は現在混み合っています。少し待ってから再試行してください。",
-    timedOut: "接続確認がタイムアウトしました。保存状態は未確認です。再試行する前に設定を開き直して確認してください。",
-    failed: "接続できません。アドレスとキーを確認してください。",
+    timedOut: "接続確認がタイムアウトしました。サービスの復旧後にもう一度お試しください。",
+    failed: "処理できませんでした。設定を確認して再試行してください。",
     saveSuperseded: "別のモデル API 操作で保存状態が変わりました。入力内容は保持されています。",
-    saveUnconfirmed: "接続は確認できましたが、保存状態を確定できませんでした。この画面を開き直して確認してください。",
-    removeUnconfirmed: "削除を確認できませんでした。入力内容は保持されています。",
+    saveUnconfirmed: "保存結果を確認できませんでした。入力内容は保持されています。再試行する前に保存状態を確認してください。",
+    removeUnconfirmed: "削除を確認できませんでした。入力内容は保持されています。再試行する前に保存状態を確認してください。",
     statusFailed: "保存済み設定を読み取れませんでした。編集は続けられます。",
     privacy: "キーは暗号化されたブラウザ資格情報として30日間保持されます。モデル機能はこのアドレスを優先し、応答できない場合は Matter の管理サービスを使うことがあります。",
   }),
@@ -253,11 +253,11 @@ export const API_SETTINGS_COPY: Readonly<Record<CanvasLanguage, ApiSettingsCopy>
     resetting: "Wird zurückgesetzt …",
     unavailable: "Der Modell-API-Zugriff kann hier nicht gespeichert werden.",
     busy: "Matter ist gerade ausgelastet. Bitte versuche es gleich erneut.",
-    timedOut: "Die Verbindungsprüfung hat das Zeitlimit überschritten. Der Speicherstatus ist nicht bestätigt; öffne die Einstellungen vor einem erneuten Versuch erneut.",
-    failed: "Keine Verbindung. Prüfe Adresse und Schlüssel.",
+    timedOut: "Die Verbindungsprüfung hat das Zeitlimit überschritten. Versuche es erneut, sobald der Dienst verfügbar ist.",
+    failed: "Anfrage fehlgeschlagen. Prüfe die Einstellungen und versuche es erneut.",
     saveSuperseded: "Eine andere Modell-API-Aktion hat den gespeicherten Zugriff geändert. Deine Eingabe bleibt erhalten.",
-    saveUnconfirmed: "Der Anbieter wurde geprüft, aber der Speicherstatus konnte nicht bestätigt werden. Öffne diese Seite erneut, um ihn zu prüfen.",
-    removeUnconfirmed: "Das Entfernen konnte nicht bestätigt werden. Deine Eingabe bleibt erhalten.",
+    saveUnconfirmed: "Das Speicherergebnis konnte nicht bestätigt werden. Deine Eingabe bleibt erhalten; prüfe den gespeicherten Status, bevor du es erneut versuchst.",
+    removeUnconfirmed: "Das Entfernen konnte nicht bestätigt werden. Deine Eingabe bleibt erhalten; prüfe den gespeicherten Status, bevor du es erneut versuchst.",
     statusFailed: "Die gespeicherte Einstellung konnte nicht gelesen werden. Du kannst sie weiter bearbeiten.",
     privacy: "Der Schlüssel bleibt 30 Tage als verschlüsselter Browser-Nachweis. Modellfunktionen nutzen diese Adresse zuerst; sonst kann Matter seinen verwalteten Dienst verwenden.",
   }),
@@ -334,11 +334,15 @@ export function ApiSettingsForm({
       }
       setNotice((current) => {
         if (!next.available) return { kind: "status", code: "unavailable" };
-        return current?.code === "statusFailed" || current?.code === "unavailable" ? null : current;
+        return current?.code === "statusFailed" || current?.code === "unavailable" ||
+          current?.code === "saveUnconfirmed" || current?.code === "saveSuperseded" ||
+          current?.code === "removeUnconfirmed"
+          ? null
+          : current;
       });
     }).catch((error: unknown) => {
       if (!operation.signal.aborted) {
-        setNotice({ kind: "error", code: clientNoticeCode(error, true) });
+        setNotice({ kind: "error", code: clientNoticeCode(error, "refresh") });
       }
     }).finally(() => finishOperation(operation));
   }, [beginOperation, finishOperation]);
@@ -465,7 +469,7 @@ export function ApiSettingsForm({
       }
     }).catch((error: unknown) => {
       if (!operation.signal.aborted && draftRevisionRef.current === submittedRevision) {
-        setNotice({ kind: "error", code: clientNoticeCode(error) });
+        setNotice({ kind: "error", code: clientNoticeCode(error, "test") });
       }
     }).finally(() => finishOperation(operation));
   };
@@ -507,7 +511,7 @@ export function ApiSettingsForm({
         setRemoveArmed(false);
       }
       if (draftRevisionRef.current === submittedRevision) {
-        setNotice({ kind: "error", code: clientNoticeCode(error) });
+        setNotice({ kind: "error", code: clientNoticeCode(error, "save") });
       }
     }).finally(() => finishOperation(operation));
   };
@@ -543,7 +547,7 @@ export function ApiSettingsForm({
         setRemoveArmed(false);
       }
       if (draftRevisionRef.current === submittedRevision) {
-        setNotice({ kind: "error", code: clientNoticeCode(error) });
+        setNotice({ kind: "error", code: clientNoticeCode(error, "remove") });
       }
     }).finally(() => finishOperation(operation));
   };
@@ -721,28 +725,24 @@ export function ApiSettingsForm({
 
 function clientNoticeCode(
   error: unknown,
-  readingStatus = false,
+  operation: ApiSettingsOperation,
 ): "unavailable" | "busy" | "timedOut" | "failed" | "saveSuperseded" | "saveUnconfirmed" |
   "removeUnconfirmed" | "statusFailed" {
-  if (error instanceof ProviderSessionClientError && error.timedOut) {
-    return "timedOut";
+  if (error instanceof ProviderSessionClientError) {
+    if (error.code === "FEATURE_UNAVAILABLE") return "unavailable";
+    if (error.code === "RATE_LIMITED") return "busy";
+    if (error.code === "SAVE_SUPERSEDED") return "saveSuperseded";
+    if (error.code === "SAVE_UNCONFIRMED") return "saveUnconfirmed";
+    if (error.code === "REMOVE_UNCONFIRMED") return "removeUnconfirmed";
+    if (error.timedOut || error.httpStatus === 504) {
+      if (operation === "save") return "saveUnconfirmed";
+      if (operation === "remove") return "removeUnconfirmed";
+      if (operation === "refresh") return "statusFailed";
+      return "timedOut";
+    }
   }
-  if (error instanceof ProviderSessionClientError && error.code === "FEATURE_UNAVAILABLE") {
-    return "unavailable";
-  }
-  if (error instanceof ProviderSessionClientError && error.code === "RATE_LIMITED") {
-    return "busy";
-  }
-  if (error instanceof ProviderSessionClientError && error.code === "SAVE_SUPERSEDED") {
-    return "saveSuperseded";
-  }
-  if (error instanceof ProviderSessionClientError && error.code === "SAVE_UNCONFIRMED") {
-    return "saveUnconfirmed";
-  }
-  if (error instanceof ProviderSessionClientError && error.code === "REMOVE_UNCONFIRMED") {
-    return "removeUnconfirmed";
-  }
-  return readingStatus ? "statusFailed" : "failed";
+  if (operation === "refresh") return "statusFailed";
+  return "failed";
 }
 
 Object.defineProperty(ApiSettingsForm, "matterCapability", { value: "matter-capability:model-api-settings" });
