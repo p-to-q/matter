@@ -734,9 +734,8 @@ function clientNoticeCode(
     if (error.code === "SAVE_SUPERSEDED") return "saveSuperseded";
     if (error.code === "SAVE_UNCONFIRMED") return "saveUnconfirmed";
     if (error.code === "REMOVE_UNCONFIRMED") return "removeUnconfirmed";
+    if (operation === "remove" && error.unknown) return "removeUnconfirmed";
     if (error.timedOut || error.httpStatus === 504) {
-      if (operation === "save") return "saveUnconfirmed";
-      if (operation === "remove") return "removeUnconfirmed";
       if (operation === "refresh") return "statusFailed";
       return "timedOut";
     }
