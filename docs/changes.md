@@ -17,6 +17,28 @@ Forecloses: what this makes harder or impossible
 
 ---
 
+## 2026-11-30 — production build uses the audited Next patch
+
+Changed: Next.js and its matching ESLint config are updated to `16.4.6`, the
+non-major fix available for the audited vulnerable range.
+
+Why: the production build stopped at its security gate, and the package audit
+confirmed that the installed Next version had a published fix.
+
+Forecloses: shipping this change from the previously vulnerable Next patch.
+
+## 2026-11-30 — Model API examples cannot look like saved credentials
+
+Changed: the endpoint hint uses the reserved `.example` domain, the key field
+has a localized paste instruction, and a gateway timeout explicitly says the
+connection was not confirmed and the saved state should be checked.
+
+Why: realistic-looking placeholders are easy to mistake for entered settings,
+while a generic connection failure obscures whether a slow check saved anything.
+
+Forecloses: live-looking hosts or key-shaped text as form hints, and treating a
+gateway timeout as a confirmed save.
+
 ## 2026-11-02 — passage controls follow bounded camera zoom
 
 Changed: the local action carrier, glyphs, padding and fog follow camera zoom.

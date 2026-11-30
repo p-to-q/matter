@@ -30,6 +30,8 @@ export class ProviderSessionClientError extends Error {
     readonly retryable: boolean,
     /** Authoritative browser status read after a mutation race or boundary repair. */
     readonly currentStatus?: ProviderSessionStatus,
+    readonly httpStatus?: number,
+    readonly timedOut = false,
   ) {
     super(message);
     this.name = "ProviderSessionClientError";
@@ -227,13 +229,37 @@ async function requestProviderSession<T>(
     if (deadline.didTimeout()) throw timedOut();
     if (error instanceof ProviderSessionClientError) throw error;
     if (error instanceof Error && error.name === "AbortError") throw error;
+    if (response.status === 504) {
+      throw new ProviderSessionClientError(
+        "CONNECTION_FAILED",
+        "The Model API check timed out.",
+        true,
+        undefined,
+        response.status,
+        true,
+      );
+    }
     throw new ProviderSessionClientError("CONNECTION_FAILED", "The provider response could not be read.", false);
   }
   if (!response.ok) {
     if (isProviderSessionErrorEnvelope(payload)) {
-      throw new ProviderSessionClientError(payload.error.code, payload.error.message, payload.error.retryable);
+      throw new ProviderSessionClientError(
+        payload.error.code,
+        payload.error.message,
+        payload.error.retryable,
+        undefined,
+        response.status,
+        response.status === 504,
+      );
     }
-    throw new ProviderSessionClientError("CONNECTION_FAILED", "The provider response was invalid.", true);
+    throw new ProviderSessionClientError(
+      "CONNECTION_FAILED",
+      response.status === 504 ? "The Model API check timed out." : "The provider response was invalid.",
+      true,
+      undefined,
+      response.status,
+      response.status === 504,
+    );
   }
   if (!accepts(payload)) {
     throw new ProviderSessionClientError("CONNECTION_FAILED", "The provider response was invalid.", false);
@@ -261,6 +287,9 @@ function timedOut(): ProviderSessionClientError {
   return new ProviderSessionClientError(
     "CONNECTION_FAILED",
     "The custom API request timed out.",
+    true,
+    undefined,
+    undefined,
     true,
   );
 }

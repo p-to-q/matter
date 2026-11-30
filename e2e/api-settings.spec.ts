@@ -1,8 +1,8 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
 
 const PROTOCOL_VERSION = "4" as const;
-const EXAMPLE_ENDPOINT = "https://api.kfc.com/v1";
-const EXAMPLE_KEY = "sk-kfcfkxqsvivowushiwoyaochishunzhiyuanweiji";
+const EXAMPLE_ENDPOINT = "https://api.example.com/v1";
+const EXAMPLE_KEY = "test-fixture-key-not-a-credential-123";
 const CREDENTIAL_ID = "AAAAAAAAAAAAAAAAAAAAAA";
 
 type ProviderTraffic = {
@@ -38,7 +38,8 @@ test("desktop Model API keeps the surface to address and key, then tests and sav
   const key = dialog.getByRole("textbox", { name: "API Key" });
   await expect(endpoint).toHaveValue("");
   await expect(endpoint).toHaveAttribute("placeholder", EXAMPLE_ENDPOINT);
-  await expect(key).toHaveAttribute("placeholder", EXAMPLE_KEY);
+  await expect(key).toHaveValue("");
+  await expect(key).toHaveAttribute("placeholder", "粘贴 API Key");
   await expect(key).toHaveAttribute("type", "password");
   await expect(dialog).not.toContainText("OpenAI");
   await expect(dialog).not.toContainText("DeepSeek");
@@ -49,13 +50,13 @@ test("desktop Model API keeps the surface to address and key, then tests and sav
   await expect(dialog).toContainText("请输入公开可访问的 HTTPS API 地址。");
   expect(traffic.tests).toBe(0);
 
-  await endpoint.fill("api.kfc.com");
+  await endpoint.fill("api.example.com");
   await endpoint.blur();
-  await expect(endpoint).toHaveValue("api.kfc.com");
+  await expect(endpoint).toHaveValue("api.example.com");
   await dialog.getByRole("button", { name: "测试", exact: true }).click();
   await expect.poll(() => traffic.tests).toBe(1);
   await expect(dialog).toContainText("连接可用。");
-  await expect(endpoint).toHaveValue("api.kfc.com");
+  await expect(endpoint).toHaveValue("api.example.com");
   await expect(key).toHaveValue(EXAMPLE_KEY);
 
   await dialog.locator("form").evaluate((form) => {
@@ -69,7 +70,7 @@ test("desktop Model API keeps the surface to address and key, then tests and sav
   expect(traffic.lastPost).toEqual({
     protocolVersion: PROTOCOL_VERSION,
     action: "save",
-    endpoint: "https://api.kfc.com",
+    endpoint: "https://api.example.com",
     apiKey: EXAMPLE_KEY,
   });
 
@@ -89,6 +90,37 @@ test("desktop Model API keeps the surface to address and key, then tests and sav
   await expect(dialog).toHaveCount(0);
   await expect(settings).toBeFocused();
   await expect(selectedThought).toHaveAttribute("data-selected", "true");
+});
+
+test("a gateway timeout is not reported as a successful save", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  let posts = 0;
+  await page.route("**/api/provider-session", async (route) => {
+    if (route.request().method() === "POST") {
+      posts += 1;
+      await route.fulfill({
+        status: 504,
+        contentType: "text/html",
+        body: "Gateway timeout",
+      });
+      return;
+    }
+    await fulfillStatus(route, false);
+  });
+
+  await page.goto("/matter");
+  await page.getByRole("button", { name: "Matter 设置", exact: true }).click();
+  await page.getByRole("menuitem", { name: "模型 API", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "模型 API", exact: true });
+  const endpoint = dialog.getByRole("textbox", { name: "API 地址" });
+  const key = dialog.getByRole("textbox", { name: "API Key" });
+  await endpoint.fill(EXAMPLE_ENDPOINT);
+  await key.fill(EXAMPLE_KEY);
+  await dialog.getByRole("button", { name: "保存", exact: true }).click();
+
+  await expect(dialog).toContainText("连接校验超时，保存状态尚未确认；请重新打开模型 API 设置检查后再重试。");
+  await expect(key).toHaveValue(EXAMPLE_KEY);
+  expect(posts).toBe(1);
 });
 
 test("BFCache return reconciles an interrupted save without replaying it or taking a newer draft", async ({ page }) => {

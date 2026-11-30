@@ -55,6 +55,7 @@ type ApiSettingsCopy = Readonly<{
   resetting: string;
   unavailable: string;
   busy: string;
+  timedOut: string;
   failed: string;
   saveSuperseded: string;
   saveUnconfirmed: string;
@@ -65,7 +66,7 @@ type ApiSettingsCopy = Readonly<{
 
 type ApiSettingsNotice = Readonly<{
   kind: "status" | "error";
-  code: "saved" | "tested" | "removed" | "unavailable" | "busy" | "failed" |
+  code: "saved" | "tested" | "removed" | "unavailable" | "busy" | "timedOut" | "failed" |
     "saveSuperseded" | "saveUnconfirmed" | "removeUnconfirmed" | "statusFailed" |
     "resetRequired" | "resetDone";
 }>;
@@ -77,8 +78,7 @@ type ApiSettingsFieldErrors = Readonly<{
 
 type ApiSettingsOperation = "refresh" | "test" | "save" | "remove";
 
-const ENDPOINT_PLACEHOLDER = "https://api.kfc.com/v1";
-const KEY_PLACEHOLDER = "sk-kfcfkxqsvivowushiwoyaochishunzhiyuanweiji";
+const ENDPOINT_PLACEHOLDER = "https://api.example.com/v1";
 
 export const API_SETTINGS_COPY: Readonly<Record<CanvasLanguage, ApiSettingsCopy>> = Object.freeze({
   "en-US": Object.freeze({
@@ -88,7 +88,7 @@ export const API_SETTINGS_COPY: Readonly<Record<CanvasLanguage, ApiSettingsCopy>
     apiKey: "API key",
     apiKeyInvalid: "Enter the complete API key without spaces around it.",
     apiKeyRequiredForNewAddress: "Enter the key for this new address.",
-    keyPlaceholder: KEY_PLACEHOLDER,
+    keyPlaceholder: "Paste your API key",
     savedKeyHint: "A key is saved. Leave this empty to keep it.",
     save: "Save",
     saving: "Saving…",
@@ -109,6 +109,7 @@ export const API_SETTINGS_COPY: Readonly<Record<CanvasLanguage, ApiSettingsCopy>
     resetting: "Resetting…",
     unavailable: "Saving Model API access is unavailable here.",
     busy: "Matter is busy. Try again shortly.",
+    timedOut: "The connection check timed out. Saved state is unconfirmed; reopen these settings before retrying.",
     failed: "Could not connect. Check the address and key.",
     saveSuperseded: "Another Model API action changed the saved access. Your draft is still here.",
     saveUnconfirmed: "The provider was verified, but the saved state could not be confirmed. Reopen this page to check.",
@@ -123,7 +124,7 @@ export const API_SETTINGS_COPY: Readonly<Record<CanvasLanguage, ApiSettingsCopy>
     apiKey: "API Key",
     apiKeyInvalid: "请输入完整的 API Key，前后不要留空格。",
     apiKeyRequiredForNewAddress: "地址已更改，请输入这个地址的 Key。",
-    keyPlaceholder: KEY_PLACEHOLDER,
+    keyPlaceholder: "粘贴 API Key",
     savedKeyHint: "Key 已保存；留空即保持不变。",
     save: "保存",
     saving: "保存中…",
@@ -144,6 +145,7 @@ export const API_SETTINGS_COPY: Readonly<Record<CanvasLanguage, ApiSettingsCopy>
     resetting: "重置中…",
     unavailable: "此处暂时无法保存模型 API。",
     busy: "Matter 暂时繁忙，请稍后重试。",
+    timedOut: "连接校验超时，保存状态尚未确认；请重新打开模型 API 设置检查后再重试。",
     failed: "无法连接，请检查地址与 Key。",
     saveSuperseded: "另一项模型 API 操作已更改保存状态；当前填写内容仍保留。",
     saveUnconfirmed: "接口已验证，但未能确认最终保存状态。请重新打开此页查看。",
@@ -158,7 +160,7 @@ export const API_SETTINGS_COPY: Readonly<Record<CanvasLanguage, ApiSettingsCopy>
     apiKey: "API Key",
     apiKeyInvalid: "請輸入完整的 API Key，前後不要留空格。",
     apiKeyRequiredForNewAddress: "位址已變更，請輸入這個位址的 Key。",
-    keyPlaceholder: KEY_PLACEHOLDER,
+    keyPlaceholder: "貼上 API Key",
     savedKeyHint: "Key 已儲存；留空即保持不變。",
     save: "儲存",
     saving: "儲存中…",
@@ -179,6 +181,7 @@ export const API_SETTINGS_COPY: Readonly<Record<CanvasLanguage, ApiSettingsCopy>
     resetting: "重設中…",
     unavailable: "此處暫時無法儲存模型 API。",
     busy: "Matter 暫時忙碌，請稍後再試。",
+    timedOut: "連線驗證逾時，儲存狀態尚未確認；請重新開啟模型 API 設定檢查後再重試。",
     failed: "無法連線，請檢查位址與 Key。",
     saveSuperseded: "另一項模型 API 操作已變更儲存狀態；目前填寫內容仍保留。",
     saveUnconfirmed: "介面已驗證，但無法確認最終儲存狀態。請重新開啟此頁查看。",
@@ -193,7 +196,7 @@ export const API_SETTINGS_COPY: Readonly<Record<CanvasLanguage, ApiSettingsCopy>
     apiKey: "API キー",
     apiKeyInvalid: "前後に空白を入れず、完全な API キーを入力してください。",
     apiKeyRequiredForNewAddress: "新しいアドレスのキーを入力してください。",
-    keyPlaceholder: KEY_PLACEHOLDER,
+    keyPlaceholder: "API キーを貼り付け",
     savedKeyHint: "キーは保存済みです。空欄のままなら変更しません。",
     save: "保存",
     saving: "保存中…",
@@ -214,6 +217,7 @@ export const API_SETTINGS_COPY: Readonly<Record<CanvasLanguage, ApiSettingsCopy>
     resetting: "リセット中…",
     unavailable: "ここではモデル API を保存できません。",
     busy: "Matter は現在混み合っています。少し待ってから再試行してください。",
+    timedOut: "接続確認がタイムアウトしました。保存状態は未確認です。再試行する前に設定を開き直して確認してください。",
     failed: "接続できません。アドレスとキーを確認してください。",
     saveSuperseded: "別のモデル API 操作で保存状態が変わりました。入力内容は保持されています。",
     saveUnconfirmed: "接続は確認できましたが、保存状態を確定できませんでした。この画面を開き直して確認してください。",
@@ -228,7 +232,7 @@ export const API_SETTINGS_COPY: Readonly<Record<CanvasLanguage, ApiSettingsCopy>
     apiKey: "API-Schlüssel",
     apiKeyInvalid: "Gib den vollständigen API-Schlüssel ohne äußere Leerzeichen ein.",
     apiKeyRequiredForNewAddress: "Gib den Schlüssel für diese neue Adresse ein.",
-    keyPlaceholder: KEY_PLACEHOLDER,
+    keyPlaceholder: "API-Schlüssel einfügen",
     savedKeyHint: "Ein Schlüssel ist gespeichert. Leer lassen, um ihn beizubehalten.",
     save: "Speichern",
     saving: "Speichern …",
@@ -249,6 +253,7 @@ export const API_SETTINGS_COPY: Readonly<Record<CanvasLanguage, ApiSettingsCopy>
     resetting: "Wird zurückgesetzt …",
     unavailable: "Der Modell-API-Zugriff kann hier nicht gespeichert werden.",
     busy: "Matter ist gerade ausgelastet. Bitte versuche es gleich erneut.",
+    timedOut: "Die Verbindungsprüfung hat das Zeitlimit überschritten. Der Speicherstatus ist nicht bestätigt; öffne die Einstellungen vor einem erneuten Versuch erneut.",
     failed: "Keine Verbindung. Prüfe Adresse und Schlüssel.",
     saveSuperseded: "Eine andere Modell-API-Aktion hat den gespeicherten Zugriff geändert. Deine Eingabe bleibt erhalten.",
     saveUnconfirmed: "Der Anbieter wurde geprüft, aber der Speicherstatus konnte nicht bestätigt werden. Öffne diese Seite erneut, um ihn zu prüfen.",
@@ -717,8 +722,11 @@ export function ApiSettingsForm({
 function clientNoticeCode(
   error: unknown,
   readingStatus = false,
-): "unavailable" | "busy" | "failed" | "saveSuperseded" | "saveUnconfirmed" |
+): "unavailable" | "busy" | "timedOut" | "failed" | "saveSuperseded" | "saveUnconfirmed" |
   "removeUnconfirmed" | "statusFailed" {
+  if (error instanceof ProviderSessionClientError && error.timedOut) {
+    return "timedOut";
+  }
   if (error instanceof ProviderSessionClientError && error.code === "FEATURE_UNAVAILABLE") {
     return "unavailable";
   }
