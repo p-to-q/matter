@@ -16,6 +16,8 @@ import {
   removeProviderSession,
   resetProviderSessionAdmissionForTests,
 } from "./provider-session-route";
+import { DEFAULT_POOL_LIMITS } from "./model-pool";
+import { resolveScenarioRequestModelAdapter } from "./request-model-pool";
 import type { UserProviderSelection } from "./user-provider-registry";
 
 const KEY = Buffer.alloc(32, 6).toString("base64url");
@@ -222,6 +224,65 @@ describe("provider-session route", () => {
       expiresAt: new Date(NOW + PROVIDER_SESSION_TTL_MS).toISOString(),
     });
     expect(JSON.stringify(payload)).not.toContain(BODY.apiKey);
+  });
+
+  it("uses a saved browser lease on a later public model request", async () => {
+    const saved = await connectProviderSession(
+      sameOriginRequest("POST", BODY),
+      ENVIRONMENT,
+      NOW,
+      async () => completion(),
+    );
+    expect(saved.status).toBe(200);
+
+    const cookieHeader = saved.headers.getSetCookie()
+      .map((cookie) => cookie.split(";", 1)[0]!)
+      .join("; ");
+    expect(cookieHeader).toContain(`${PROVIDER_SESSION_COOKIE}=v4.active.`);
+    const request = new Request("https://matter.example/matter/api/inquiry", {
+      headers: { cookie: cookieHeader },
+    });
+    const status = await getProviderSessionStatus(request, ENVIRONMENT, NOW + 1);
+    expect(await status.json()).toMatchObject({
+      available: true,
+      credentialPresent: true,
+      endpoint: BODY.endpoint,
+    });
+
+    const calls: Array<Readonly<{ url: string; authorization: string | null; body: unknown }>> = [];
+    vi.stubGlobal("fetch", vi.fn<typeof fetch>(async (url, init) => {
+      calls.push(Object.freeze({
+        url: String(url),
+        authorization: new Headers(init?.headers).get("authorization"),
+        body: JSON.parse(String(init?.body)) as unknown,
+      }));
+      return completion("answer from the saved provider");
+    }));
+
+    const resolution = resolveScenarioRequestModelAdapter(request, "matter-inquiry", {
+      fallback: null,
+      limits: DEFAULT_POOL_LIMITS,
+      environment: { ...ENVIRONMENT, MATTER_INQUIRY_ADAPTER: "off" },
+      now: () => NOW + 1,
+    });
+    expect(resolution.adapter).not.toBeNull();
+    expect(resolution.cacheScope).not.toBe("managed");
+    const result = await resolution.adapter!({
+      scenario: "matter-inquiry",
+      prompt: "A bounded test question.",
+      locale: "en-US",
+      input: null,
+      deadlineMs: 3_000,
+      maxOutputTokens: 20,
+    }, new AbortController().signal);
+
+    expect(result).toEqual({ text: "answer from the saved provider" });
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toMatchObject({
+      url: "https://api.openai.com/v1/chat/completions",
+      authorization: `Bearer ${BODY.apiKey}`,
+      body: { model: "gpt-4.1-mini", store: false, stream: false },
+    });
   });
 
   it("keeps a stale status response incapable of erasing a later accepted save", async () => {
