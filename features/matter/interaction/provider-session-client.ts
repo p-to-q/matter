@@ -31,6 +31,7 @@ export class ProviderSessionClientError extends Error {
     /** Authoritative browser status read after a mutation race or boundary repair. */
     readonly currentStatus?: ProviderSessionStatus,
     readonly httpStatus?: number,
+    readonly unknown = false,
     readonly timedOut = false,
   ) {
     super(message);
@@ -65,13 +66,27 @@ export function saveUserProvider(input: UserProviderMutationInput): Promise<Prov
   // same-origin browser lock through POST and its confirming GET so an older
   // tab response cannot overwrite a newer confirmed Save or Remove cookie.
   return withProviderSessionMutationLock(input.signal, () => withProviderSessionDeadline(input.signal, async (deadline) => {
-    const saved = await requestProviderSession(
-      "POST",
-      mutationBody("save", input),
-      input.signal,
-      deadline,
-      isProviderSessionStatus,
-    );
+    let saved: ProviderSessionStatus;
+    try {
+      saved = await requestProviderSession(
+        "POST",
+        mutationBody("save", input),
+        input.signal,
+        deadline,
+        isProviderSessionStatus,
+      );
+    } catch (error) {
+      if (input.signal.aborted) throw input.signal.reason ?? error;
+      if (!isIndeterminateSaveFailure(error)) throw error;
+      // A proxy may discard the response after the origin has sealed the
+      // credential. Keep the draft and require a later status read; never
+      // infer that the submitted key is current from a failed response.
+      throw new ProviderSessionClientError(
+        "SAVE_UNCONFIRMED",
+        "The save result could not be confirmed.",
+        false,
+      );
+    }
     let confirmed: ProviderSessionStatus;
     try {
       confirmed = await requestProviderSession(
@@ -215,8 +230,14 @@ async function requestProviderSession<T>(
   } catch (error) {
     if (signal.aborted) throw signal.reason ?? error;
     if (deadline.didTimeout()) throw timedOut();
-    if (error instanceof Error && error.name === "AbortError") throw error;
-    throw new ProviderSessionClientError("CONNECTION_FAILED", "Custom API access is unreachable.", true);
+    throw new ProviderSessionClientError(
+      "CONNECTION_FAILED",
+      "Custom API access is unreachable.",
+      true,
+      undefined,
+      undefined,
+      true,
+    );
   }
   let payload: unknown;
   try {
@@ -228,7 +249,6 @@ async function requestProviderSession<T>(
     if (signal.aborted) throw signal.reason ?? error;
     if (deadline.didTimeout()) throw timedOut();
     if (error instanceof ProviderSessionClientError) throw error;
-    if (error instanceof Error && error.name === "AbortError") throw error;
     if (response.status === 504) {
       throw new ProviderSessionClientError(
         "CONNECTION_FAILED",
@@ -236,6 +256,7 @@ async function requestProviderSession<T>(
         true,
         undefined,
         response.status,
+        true,
       );
     }
     throw new ProviderSessionClientError(
@@ -244,6 +265,7 @@ async function requestProviderSession<T>(
       false,
       undefined,
       response.status,
+      true,
     );
   }
   if (!response.ok) {
@@ -262,6 +284,7 @@ async function requestProviderSession<T>(
       true,
       undefined,
       response.status,
+      true,
     );
   }
   if (!accepts(payload)) {
@@ -271,9 +294,14 @@ async function requestProviderSession<T>(
       false,
       undefined,
       response.status,
+      true,
     );
   }
   return payload;
+}
+
+function isIndeterminateSaveFailure(error: unknown): boolean {
+  return !(error instanceof ProviderSessionClientError) || error.unknown;
 }
 
 async function withProviderSessionDeadline<T>(
@@ -299,6 +327,7 @@ function timedOut(): ProviderSessionClientError {
     true,
     undefined,
     undefined,
+    true,
     true,
   );
 }

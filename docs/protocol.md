@@ -891,7 +891,14 @@ an ordinary invalid or expired bearer.
 The browser confirms a successful save with one such GET and accepts it only
 when `credentialId` still identifies the same lease returned by POST. Endpoint
 or expiry equality is not lease identity: another tab may save a different key
-for the same endpoint while the first response is in flight.
+for the same endpoint while the first response is in flight. If a save response is
+not a readable application response, the browser reports the save as unconfirmed
+and leaves the draft for a later read-only status check; it never treats a gateway
+error, dropped transport, or success status with an invalid response shape as a
+confirmed save. A valid structured application error on a non-success response
+remains definitive and does not trigger that status check. A non-readable Remove
+mutation or confirmation response is likewise reported as unconfirmed; reopening
+the settings reads status without replaying the removal.
 An omitted POST key may reuse the sealed key only when the submitted canonical
 endpoint exactly equals the saved canonical base. Changing the endpoint
 requires the key again, so a stored secret is never silently forwarded to a new

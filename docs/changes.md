@@ -17,6 +17,20 @@ Forecloses: what this makes harder or impossible
 
 ---
 
+## 2026-12-01 — ambiguous Model API saves reconcile before retry
+
+Changed: an unreadable Save response or invalid success body remains visibly
+unconfirmed and leaves the draft for a later read-only status check; uncertain
+Remove outcomes also stay distinct, while protocol-valid application errors
+remain direct failures.
+
+Why: a proxy can lose the response after the origin has sealed a credential,
+so treating every non-JSON 5xx as an ordinary failure can invite an unsafe
+blind retry.
+
+Forecloses: claiming an ambiguous Save succeeded, or silently replaying the
+provider verification to find out.
+
 ## 2026-11-30 — production build uses the audited Next patch
 
 Changed: Next.js and its matching ESLint config are updated to `16.4.6`, the

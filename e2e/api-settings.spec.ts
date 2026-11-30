@@ -138,6 +138,38 @@ test("a timed-out save without a returned lease is not shown as saved after relo
   expect(posts).toBe(1);
 });
 
+test("a structured provider timeout during Save is not called an uncertain save", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  let posts = 0;
+  await page.route("**/api/provider-session", async (route) => {
+    if (route.request().method() === "POST") {
+      posts += 1;
+      await route.fulfill({
+        status: 504,
+        contentType: "application/json",
+        body: JSON.stringify({
+          error: { code: "CONNECTION_FAILED", message: "The provider check timed out.", retryable: true },
+        }),
+      });
+      return;
+    }
+    await fulfillStatus(route, false);
+  });
+
+  await page.goto("/matter");
+  await page.getByRole("button", { name: "Matter 设置", exact: true }).click();
+  await page.getByRole("menuitem", { name: "模型 API", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "模型 API", exact: true });
+  await dialog.getByRole("textbox", { name: "API 地址" }).fill(EXAMPLE_ENDPOINT);
+  await dialog.getByRole("textbox", { name: "API Key" }).fill(EXAMPLE_KEY);
+  await dialog.getByRole("button", { name: "保存", exact: true }).click();
+
+  await expect(dialog).toContainText("连接校验超时。服务恢复后可以重新测试。");
+  await expect(dialog).not.toContainText("无法确认保存结果");
+  await expect(dialog.getByRole("textbox", { name: "API Key" })).toHaveValue(EXAMPLE_KEY);
+  expect(posts).toBe(1);
+});
+
 test("a gateway timeout during Test is reported as a connection-check timeout", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.route("**/api/provider-session", async (route) => {
