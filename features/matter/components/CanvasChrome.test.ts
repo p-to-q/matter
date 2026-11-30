@@ -331,9 +331,10 @@ describe("ApiSettingsForm", () => {
     expect(markup).toContain("API address");
     expect(markup).toContain("API key");
     expect(markup).toContain('type="password"');
-    expect(markup).toContain("sk-kfcfkxqsvivowushiwoyaochishunzhiyuanweiji");
+    expect(markup).toContain('placeholder="Paste your API key"');
+    expect(markup).toContain('value=""');
     expect(markup).toContain("Test");
-    expect(markup).toContain("https://api.kfc.com/v1");
+    expect(markup).toContain('placeholder="https://api.example.com/v1"');
     expect(markup).toContain(">Save<");
     expect(markup).not.toMatch(/<(?:select|option)\b/u);
     expect(markup).not.toContain('name="provider"');

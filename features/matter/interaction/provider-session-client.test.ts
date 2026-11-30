@@ -266,6 +266,23 @@ describe("provider-session client", () => {
     );
   });
 
+  it("classifies a non-JSON gateway timeout without treating the save as successful", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("Gateway timeout", {
+      status: 504,
+      headers: { "content-type": "text/html" },
+    })));
+    await expect(testUserProvider({
+      endpoint: "https://api.example.com/v1",
+      apiKey: "test-fixture-key-not-a-credential-123",
+      signal: new AbortController().signal,
+    })).rejects.toMatchObject({
+      code: "CONNECTION_FAILED",
+      httpStatus: 504,
+      timedOut: true,
+      retryable: true,
+    });
+  });
+
   it("propagates cancellation and bounds response bytes", async () => {
     const controller = new AbortController();
     const reason = new DOMException("Owner left", "AbortError");
