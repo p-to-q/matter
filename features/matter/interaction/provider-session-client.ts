@@ -232,14 +232,19 @@ async function requestProviderSession<T>(
     if (response.status === 504) {
       throw new ProviderSessionClientError(
         "CONNECTION_FAILED",
-        "The Model API check timed out.",
+        "The Model API request timed out.",
         true,
         undefined,
         response.status,
-        true,
       );
     }
-    throw new ProviderSessionClientError("CONNECTION_FAILED", "The provider response could not be read.", false);
+    throw new ProviderSessionClientError(
+      "CONNECTION_FAILED",
+      "The provider response could not be read.",
+      false,
+      undefined,
+      response.status,
+    );
   }
   if (!response.ok) {
     if (isProviderSessionErrorEnvelope(payload)) {
@@ -249,20 +254,24 @@ async function requestProviderSession<T>(
         payload.error.retryable,
         undefined,
         response.status,
-        response.status === 504,
       );
     }
     throw new ProviderSessionClientError(
       "CONNECTION_FAILED",
-      response.status === 504 ? "The Model API check timed out." : "The provider response was invalid.",
+      response.status === 504 ? "The Model API request timed out." : "The provider response was invalid.",
       true,
       undefined,
       response.status,
-      response.status === 504,
     );
   }
   if (!accepts(payload)) {
-    throw new ProviderSessionClientError("CONNECTION_FAILED", "The provider response was invalid.", false);
+    throw new ProviderSessionClientError(
+      "CONNECTION_FAILED",
+      "The provider response was invalid.",
+      false,
+      undefined,
+      response.status,
+    );
   }
   return payload;
 }

@@ -262,7 +262,7 @@ describe("provider-session client", () => {
   it("strictly rejects a status that echoes secret material", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => Response.json({ ...disconnected, apiKey: "leaked" })));
     await expect(readProviderSession(new AbortController().signal)).rejects.toEqual(
-      new ProviderSessionClientError("CONNECTION_FAILED", "The provider response was invalid.", false),
+      new ProviderSessionClientError("CONNECTION_FAILED", "The provider response was invalid.", false, undefined, 200),
     );
   });
 
@@ -278,8 +278,20 @@ describe("provider-session client", () => {
     })).rejects.toMatchObject({
       code: "CONNECTION_FAILED",
       httpStatus: 504,
-      timedOut: true,
+      timedOut: false,
       retryable: true,
+    });
+  });
+
+  it("keeps gateway status separate from an actual status-read deadline", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("Gateway timeout", {
+      status: 504,
+      headers: { "content-type": "text/html" },
+    })));
+    await expect(readProviderSession(new AbortController().signal)).rejects.toMatchObject({
+      code: "CONNECTION_FAILED",
+      httpStatus: 504,
+      timedOut: false,
     });
   });
 
@@ -316,6 +328,7 @@ describe("provider-session client", () => {
     const rejected = expect(pending).rejects.toMatchObject({
       code: "CONNECTION_FAILED",
       retryable: true,
+      timedOut: true,
     });
     await vi.advanceTimersByTimeAsync(PROVIDER_SESSION_CLIENT_TIMEOUT_MS);
     await rejected;
@@ -335,6 +348,7 @@ describe("provider-session client", () => {
     const rejected = expect(pending).rejects.toMatchObject({
       code: "CONNECTION_FAILED",
       retryable: true,
+      timedOut: true,
     });
     await vi.advanceTimersByTimeAsync(PROVIDER_SESSION_CLIENT_TIMEOUT_MS);
     await rejected;
