@@ -92,46 +92,75 @@ test("desktop Model API keeps the surface to address and key, then tests and sav
   await expect(selectedThought).toHaveAttribute("data-selected", "true");
 });
 
-test("a gateway timeout is not reported as a successful save", async ({ page }) => {
+test("a timed-out save is reconciled from server state after a full reload", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   let posts = 0;
+  let tests = 0;
   let gets = 0;
+  let serverHasSavedCredential = false;
+  let testBody: Record<string, unknown> | null = null;
   await page.route("**/api/provider-session", async (route) => {
-    if (route.request().method() === "POST") {
-      posts += 1;
+    const method = route.request().method();
+    if (method === "POST") {
+      const body = route.request().postDataJSON() as Record<string, unknown>;
+      if (body.action === "save") {
+        posts += 1;
+        // Model a committed browser lease whose response the gateway loses;
+        // keep that authority outside the page's React state.
+        serverHasSavedCredential = true;
+        await route.fulfill({
+          status: 504,
+          contentType: "text/html",
+          body: "Gateway timeout",
+        });
+        return;
+      }
+      tests += 1;
+      testBody = body;
       await route.fulfill({
-        status: 504,
-        contentType: "text/html",
-        body: "Gateway timeout",
+        contentType: "application/json",
+        body: JSON.stringify({
+          protocolVersion: PROTOCOL_VERSION,
+          verified: true,
+          endpoint: EXAMPLE_ENDPOINT,
+        }),
       });
       return;
     }
     gets += 1;
-    await fulfillStatus(route, gets > 1);
+    await fulfillStatus(route, serverHasSavedCredential);
   });
 
   await page.goto("/matter");
   await page.getByRole("button", { name: "Matter 设置", exact: true }).click();
   await page.getByRole("menuitem", { name: "模型 API", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "模型 API", exact: true });
-  const endpoint = dialog.getByRole("textbox", { name: "API 地址" });
-  const key = dialog.getByRole("textbox", { name: "API Key" });
-  await endpoint.fill(EXAMPLE_ENDPOINT);
-  await key.fill(EXAMPLE_KEY);
+  await dialog.getByRole("textbox", { name: "API 地址" }).fill(EXAMPLE_ENDPOINT);
+  await dialog.getByRole("textbox", { name: "API Key" }).fill(EXAMPLE_KEY);
   await dialog.getByRole("button", { name: "保存", exact: true }).click();
 
   await expect(dialog).toContainText("无法确认保存结果；当前填写内容仍保留。请先检查已保存设置，再决定是否重试。");
-  await expect(key).toHaveValue(EXAMPLE_KEY);
+  await expect(dialog.getByRole("textbox", { name: "API Key" })).toHaveValue(EXAMPLE_KEY);
   expect(posts).toBe(1);
 
-  await dialog.getByRole("button", { name: "关闭: 模型 API" }).click();
+  await page.reload();
   await page.getByRole("button", { name: "Matter 设置", exact: true }).click();
   await page.getByRole("menuitem", { name: "模型 API", exact: true }).click();
   const reopened = page.getByRole("dialog", { name: "模型 API", exact: true });
   await expect.poll(() => gets).toBe(2);
   await expect(reopened).not.toContainText("无法确认保存结果");
-  await expect(reopened).toContainText("此前的设置仍已保存");
-  await expect(reopened.getByRole("textbox", { name: "API Key" })).toHaveValue(EXAMPLE_KEY);
+  await expect(reopened).toContainText("已保存在此浏览器");
+  await expect(reopened.getByRole("textbox", { name: "API 地址" })).toHaveValue(EXAMPLE_ENDPOINT);
+  await expect(reopened.getByRole("textbox", { name: "API Key" })).toHaveValue("");
+
+  await reopened.getByRole("button", { name: "测试", exact: true }).click();
+  await expect(reopened).toContainText("连接可用。");
+  expect(tests).toBe(1);
+  expect(testBody).toEqual({
+    protocolVersion: PROTOCOL_VERSION,
+    action: "test",
+    endpoint: EXAMPLE_ENDPOINT,
+  });
   expect(posts).toBe(1);
 });
 
