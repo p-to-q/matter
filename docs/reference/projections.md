@@ -29,7 +29,7 @@ context. Future manual dashed associations are not implemented or exported.
 
 | Person's task | Existing output | What to expect |
 | --- | --- | --- |
-| Paste readable material into an editor or AI | Copy | Single passage stays literal; unrelated passages stay a literal blank-line join; nested selections use a Markdown outline and matching safe HTML. No ids, header or checksum. |
+| Paste readable material into an editor or AI | Copy | Single passage stays literal; unrelated passages stay a literal blank-line join; nested selections use a Markdown outline and matching safe HTML when the text is HTML-representable. If an HTML parser would alter a character, Copy omits that rich flavor and preserves the exact plain text. No ids, header or checksum. |
 | Share/check a bounded context with stable identities | Receipt (.md) / Copy receipt | One human outline, with explicit scope/version and positional machine metadata. Only this deliberate action adds the formal wrapper; no images or automatic AI request. |
 | Recover or move the complete material document | Archive / Import | A Matter ZIP with one `index.md` per passage, document metadata and available verified image bytes. Import validates the archive and requires confirmation before replacing material. |
 

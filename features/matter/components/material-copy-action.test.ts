@@ -177,6 +177,13 @@ describe("copyMaterialSelection with ClipboardItem", () => {
     expect(state.html).toEqual(['<meta charset="utf-8"><p>Gamma</p>']);
   });
 
+  it("keeps NUL-bearing material in plain text instead of a lossy HTML flavor", async () => {
+    const { state, clipboard } = richClipboard();
+    await copyMaterialSelection({ tree: fixture("A\u0000B"), nodeIds: new Set(["b"]), clipboard });
+    expect(state.plain).toEqual(["A\u0000B"]);
+    expect(state.html).toEqual([]);
+  });
+
   it("hands over text/plain and text/html together, with the same nesting", async () => {
     const { state, clipboard } = richClipboard();
     await copyMaterialSelection({ tree: fixture(), nodeIds: new Set(["a", "b", "d", "c"]), clipboard });
