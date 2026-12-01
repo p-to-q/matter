@@ -1,5 +1,8 @@
 name: vercel-build-replay
 
+permissions:
+  contents: read
+
 # Vercel commit statuses show failure for every main deployment since 2026-10-25
 # and expose no error text; the deployment account is inaccessible from here.
 # The plain `vercel build` CLI refuses to run without pulled project settings,
@@ -17,6 +20,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 22
