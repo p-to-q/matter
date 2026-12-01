@@ -1,8 +1,8 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
 
 const PROTOCOL_VERSION = "4" as const;
-const EXAMPLE_ENDPOINT = "https://api.kfc.com/v1";
-const EXAMPLE_KEY = "sk-kfcfkxqsvivowushiwoyaochishunzhiyuanweiji";
+const EXAMPLE_ENDPOINT = "https://api.example.com/v1";
+const EXAMPLE_KEY = "test-fixture-key-not-a-credential-123";
 const CREDENTIAL_ID = "AAAAAAAAAAAAAAAAAAAAAA";
 
 type ProviderTraffic = {
@@ -38,7 +38,8 @@ test("desktop Model API keeps the surface to address and key, then tests and sav
   const key = dialog.getByRole("textbox", { name: "API Key" });
   await expect(endpoint).toHaveValue("");
   await expect(endpoint).toHaveAttribute("placeholder", EXAMPLE_ENDPOINT);
-  await expect(key).toHaveAttribute("placeholder", EXAMPLE_KEY);
+  await expect(key).toHaveValue("");
+  await expect(key).toHaveAttribute("placeholder", "粘贴 API Key");
   await expect(key).toHaveAttribute("type", "password");
   await expect(dialog).not.toContainText("OpenAI");
   await expect(dialog).not.toContainText("DeepSeek");
@@ -49,13 +50,13 @@ test("desktop Model API keeps the surface to address and key, then tests and sav
   await expect(dialog).toContainText("请输入公开可访问的 HTTPS API 地址。");
   expect(traffic.tests).toBe(0);
 
-  await endpoint.fill("api.kfc.com");
+  await endpoint.fill("api.example.com");
   await endpoint.blur();
-  await expect(endpoint).toHaveValue("api.kfc.com");
+  await expect(endpoint).toHaveValue("api.example.com");
   await dialog.getByRole("button", { name: "测试", exact: true }).click();
   await expect.poll(() => traffic.tests).toBe(1);
   await expect(dialog).toContainText("连接可用。");
-  await expect(endpoint).toHaveValue("api.kfc.com");
+  await expect(endpoint).toHaveValue("api.example.com");
   await expect(key).toHaveValue(EXAMPLE_KEY);
 
   await dialog.locator("form").evaluate((form) => {
@@ -69,7 +70,7 @@ test("desktop Model API keeps the surface to address and key, then tests and sav
   expect(traffic.lastPost).toEqual({
     protocolVersion: PROTOCOL_VERSION,
     action: "save",
-    endpoint: "https://api.kfc.com",
+    endpoint: "https://api.example.com",
     apiKey: EXAMPLE_KEY,
   });
 
@@ -89,6 +90,145 @@ test("desktop Model API keeps the surface to address and key, then tests and sav
   await expect(dialog).toHaveCount(0);
   await expect(settings).toBeFocused();
   await expect(selectedThought).toHaveAttribute("data-selected", "true");
+});
+
+test("a timed-out save without a returned lease is not shown as saved after reload", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  let posts = 0;
+  let gets = 0;
+  await page.route("**/api/provider-session", async (route) => {
+    if (route.request().method() === "POST") {
+      posts += 1;
+      await route.fulfill({
+        status: 504,
+        contentType: "text/html",
+        body: "Gateway timeout",
+      });
+      return;
+    }
+    gets += 1;
+    await fulfillStatus(route, false);
+  });
+
+  await page.goto("/matter");
+  await page.getByRole("button", { name: "Matter 设置", exact: true }).click();
+  await page.getByRole("menuitem", { name: "模型 API", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "模型 API", exact: true });
+  await dialog.getByRole("textbox", { name: "API 地址" }).fill(EXAMPLE_ENDPOINT);
+  await dialog.getByRole("textbox", { name: "API Key" }).fill(EXAMPLE_KEY);
+  await dialog.getByRole("button", { name: "保存", exact: true }).click();
+
+  await expect(dialog).toContainText("无法确认保存结果；当前填写内容仍保留。请先检查已保存设置，再决定是否重试。");
+  await expect(dialog.getByRole("textbox", { name: "API Key" })).toHaveValue(EXAMPLE_KEY);
+  expect(posts).toBe(1);
+
+  const readsBeforeReload = gets;
+  await page.reload();
+  await page.getByRole("button", { name: "Matter 设置", exact: true }).click();
+  await page.getByRole("menuitem", { name: "模型 API", exact: true }).click();
+  const reopened = page.getByRole("dialog", { name: "模型 API", exact: true });
+  await expect.poll(() => gets).toBeGreaterThan(readsBeforeReload);
+  await expect(reopened).not.toContainText("无法确认保存结果");
+  await expect(reopened).not.toContainText("已保存在此浏览器");
+  await expect(reopened.getByRole("textbox", { name: "API Key" })).toHaveValue("");
+
+  await reopened.getByRole("textbox", { name: "API 地址" }).fill(EXAMPLE_ENDPOINT);
+  await reopened.getByRole("button", { name: "保存", exact: true }).click();
+  await expect(reopened).toContainText("地址已更改，请输入这个地址的 Key。");
+  expect(posts).toBe(1);
+});
+
+test("a structured provider timeout during Save is not called an uncertain save", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  let posts = 0;
+  await page.route("**/api/provider-session", async (route) => {
+    if (route.request().method() === "POST") {
+      posts += 1;
+      await route.fulfill({
+        status: 504,
+        contentType: "application/json",
+        body: JSON.stringify({
+          error: { code: "CONNECTION_FAILED", message: "The provider check timed out.", retryable: true },
+        }),
+      });
+      return;
+    }
+    await fulfillStatus(route, false);
+  });
+
+  await page.goto("/matter");
+  await page.getByRole("button", { name: "Matter 设置", exact: true }).click();
+  await page.getByRole("menuitem", { name: "模型 API", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "模型 API", exact: true });
+  await dialog.getByRole("textbox", { name: "API 地址" }).fill(EXAMPLE_ENDPOINT);
+  await dialog.getByRole("textbox", { name: "API Key" }).fill(EXAMPLE_KEY);
+  await dialog.getByRole("button", { name: "保存", exact: true }).click();
+
+  await expect(dialog).toContainText("连接校验超时。服务恢复后可以重新测试。");
+  await expect(dialog).not.toContainText("无法确认保存结果");
+  await expect(dialog.getByRole("textbox", { name: "API Key" })).toHaveValue(EXAMPLE_KEY);
+  expect(posts).toBe(1);
+});
+
+test("a gateway timeout during Test is reported as a connection-check timeout", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.route("**/api/provider-session", async (route) => {
+    if (route.request().method() === "POST") {
+      await route.fulfill({ status: 504, contentType: "text/html", body: "Gateway timeout" });
+      return;
+    }
+    await fulfillStatus(route, false);
+  });
+  await page.goto("/matter");
+  await page.getByRole("button", { name: "Matter 设置", exact: true }).click();
+  await page.getByRole("menuitem", { name: "模型 API", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "模型 API", exact: true });
+  const key = dialog.getByRole("textbox", { name: "API Key" });
+  await dialog.getByRole("textbox", { name: "API 地址" }).fill(EXAMPLE_ENDPOINT);
+  await key.fill(EXAMPLE_KEY);
+  await dialog.getByRole("button", { name: "测试", exact: true }).click();
+  await expect(dialog).toContainText("连接校验超时。服务恢复后可以重新测试。");
+  await expect(dialog).not.toContainText("无法确认保存结果");
+  await expect(key).toHaveValue(EXAMPLE_KEY);
+});
+
+test("a gateway timeout while reading status is reported as a status-read failure", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.route("**/api/provider-session", async (route) => {
+    if (route.request().method() === "GET") {
+      await route.fulfill({ status: 504, contentType: "text/html", body: "Gateway timeout" });
+      return;
+    }
+    await route.fallback();
+  });
+  await page.goto("/matter");
+  await page.getByRole("button", { name: "Matter 设置", exact: true }).click();
+  await page.getByRole("menuitem", { name: "模型 API", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "模型 API", exact: true });
+  await expect(dialog).toContainText("暂时无法读取已保存设置，仍可继续编辑。");
+  await expect(dialog).not.toContainText("连接校验超时");
+  await expect(dialog.getByRole("textbox", { name: "API 地址" })).toBeEnabled();
+});
+
+test("a gateway timeout while removing is reported as an unconfirmed removal", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  let gets = 0;
+  await page.route("**/api/provider-session", async (route) => {
+    if (route.request().method() === "DELETE") {
+      await route.fulfill({ status: 504, contentType: "text/html", body: "Gateway timeout" });
+      return;
+    }
+    gets += 1;
+    await fulfillStatus(route, gets === 1);
+  });
+  await page.goto("/matter");
+  await page.getByRole("button", { name: "Matter 设置", exact: true }).click();
+  await page.getByRole("menuitem", { name: "模型 API", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "模型 API", exact: true });
+  await dialog.getByRole("button", { name: "移除", exact: true }).click();
+  await dialog.getByRole("button", { name: "确认移除", exact: true }).click();
+  await expect(dialog).toContainText("未能确认移除结果；当前填写内容仍保留。");
+  await expect(dialog).not.toContainText("连接校验超时");
 });
 
 test("BFCache return reconciles an interrupted save without replaying it or taking a newer draft", async ({ page }) => {

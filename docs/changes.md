@@ -17,6 +17,44 @@ Forecloses: what this makes harder or impossible
 
 ---
 
+## 2026-12-01 — ambiguous Model API saves reconcile before retry
+
+Changed: an unreadable Save response or invalid success body remains visibly
+unconfirmed and leaves the draft for a later read-only status check; uncertain
+Remove outcomes also stay distinct, while protocol-valid application errors
+remain direct failures.
+
+Why: a proxy can lose the response after the origin has sealed a credential,
+so treating every non-JSON 5xx as an ordinary failure can invite an unsafe
+blind retry.
+
+Forecloses: claiming an ambiguous Save succeeded, or silently replaying the
+provider verification to find out.
+
+## 2026-11-30 — production build uses the audited Next patch
+
+Changed: Next.js and its matching ESLint config are updated to `16.4.6`, the
+non-major fix available for the audited vulnerable range.
+
+Why: the production build stopped at its security gate, and the package audit
+confirmed that the installed Next version had a published fix.
+
+Forecloses: shipping this change from the previously vulnerable Next patch.
+
+## 2026-11-30 — Model API examples cannot look like saved credentials
+
+Changed: the endpoint hint uses the reserved `.example` domain, the key field
+has a localized paste instruction, and timeout feedback follows the operation:
+Test reports an incomplete check, Save preserves the draft and says persistence
+is unconfirmed, status reads stay distinct, and Remove reports its own outcome.
+
+Why: realistic-looking placeholders are easy to mistake for entered settings,
+and a gateway 504 does not identify which layer timed out or whether a mutation
+completed.
+
+Forecloses: live-looking hosts or key-shaped text as form hints, treating every
+504 as a provider-check timeout, and presenting an uncertain Save as successful.
+
 ## 2026-11-02 — passage controls follow bounded camera zoom
 
 Changed: the local action carrier, glyphs, padding and fog follow camera zoom.
