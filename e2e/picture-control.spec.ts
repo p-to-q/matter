@@ -713,6 +713,50 @@ test.describe("the picture control", () => {
     }
   });
 
+  test("long German recovery guidance wraps within the narrow paper", async ({ page }) => {
+    const health = await answerHealth(page, { answer: "unavailable" });
+    await openMatter(page);
+    const languageControl = page.locator('[data-chrome-control="language"]');
+    const germanOption = CANVAS_LANGUAGE_OPTIONS.find((candidate) => candidate.value === "de-DE")!;
+    await languageControl.click();
+    await page.getByRole("menuitemradio", { name: germanOption.label, exact: true }).click();
+    await page.setViewportSize({ width: 375, height: 812 });
+
+    const field = await openPointTalk(page);
+    await expect(control(page)).toHaveAttribute("aria-disabled", "true");
+    await control(page).focus();
+    await page.keyboard.press("Enter");
+    const guidance = page.locator('[data-guidance-state="picture-unavailable"]');
+    await expect(guidance).toContainText("Zeichnen ist hier noch nicht verfügbar.");
+    const geometry = await guidance.evaluate((element) => {
+      const text = element.querySelector<HTMLElement>(".matter-guidance__next");
+      if (text === null) throw new Error("guidance text missing");
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      const textBox = text.getBoundingClientRect();
+      const lineRects = Array.from(range.getClientRects());
+      return {
+        left: element.getBoundingClientRect().left,
+        right: element.getBoundingClientRect().right,
+        textLeft: textBox.left,
+        textRight: textBox.right,
+        maxLineRight: Math.max(...lineRects.map((rect) => rect.right)),
+        lineCount: new Set(lineRects.map((rect) => Math.round(rect.top))).size,
+        whiteSpace: getComputedStyle(text).whiteSpace,
+      };
+    });
+    expect(geometry.left).toBeGreaterThanOrEqual(0);
+    expect(geometry.right).toBeLessThanOrEqual(375);
+    expect(geometry.maxLineRight).toBeLessThanOrEqual(geometry.textRight + 1);
+    expect(geometry.lineCount).toBeGreaterThan(1);
+    expect(geometry.whiteSpace).toBe("normal");
+    expect(health).toMatchObject({ requests: 1, answered: 1 });
+    await expect(guidance.locator(".matter-guidance__next")).toHaveCSS("opacity", "1");
+    await page.addStyleTag({ content: "nextjs-portal { display: none !important; }" });
+    await page.screenshot({ path: test.info().outputPath("german-recovery-guidance-375.png") });
+    await expect(field.getByRole("status")).toHaveCount(0);
+  });
+
   test("German and Chinese copy appear when the language is switched", async ({ page }) => {
     await answerHealthAvailable(page);
     await routeImage(page);
