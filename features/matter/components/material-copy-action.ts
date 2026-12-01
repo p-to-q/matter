@@ -34,10 +34,15 @@ export async function copyMaterialSelection(input: Readonly<{
   let written = false;
   if (clipboard?.write !== undefined && typeof ClipboardItem !== "undefined") {
     try {
-      const item = new ClipboardItem({
-        "text/plain": new Blob([result.text], { type: "text/plain" }),
-        "text/html": new Blob([result.html], { type: "text/html" }),
-      });
+      const plainPart = new Blob([result.text], { type: "text/plain" });
+      // HTML parsers replace NUL, so a rich flavor would silently alter valid material.
+      const parts: Record<string, Blob> = result.html.includes("\u0000")
+        ? { "text/plain": plainPart }
+        : {
+            "text/plain": plainPart,
+            "text/html": new Blob([result.html], { type: "text/html" }),
+          };
+      const item = new ClipboardItem(parts);
       await clipboard.write([item]);
       written = true;
     } catch {
