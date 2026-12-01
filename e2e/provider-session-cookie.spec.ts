@@ -16,11 +16,14 @@ test.skip(
 const PROVIDER_SESSION_COOKIE = "__Secure-matter-provider";
 const PROVIDER_SESSION_GENERATION_COOKIE = "__Secure-matter-provider-generation";
 const PROVIDER_SESSION_KEY = PROVIDER_SESSION_E2E_API_KEY;
-const PROVIDER_SESSION_PATH = "/matter/api";
+const MATTER_BASE_PATH = process.env.MATTER_E2E_PROVIDER_SESSION_DOTTED_BASE_PATH === "true"
+  ? "/matter.v2"
+  : "/matter";
+const PROVIDER_SESSION_PATH = `${MATTER_BASE_PATH}/api`;
 
 test("saves a real HttpOnly lease, calls through it, and survives reload", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/matter");
+  await page.goto(MATTER_BASE_PATH);
   await expect(page.locator(".matter-canvas")).toHaveAttribute("data-layout-ready", "true");
 
   await page.getByRole("button", { name: "Matter 设置", exact: true }).click();
@@ -52,15 +55,15 @@ test("saves a real HttpOnly lease, calls through it, and survives reload", async
   expect(generation).toBeUndefined();
   expect(lease?.value).toMatch(/^v4\.e2e\./u);
 
-  await page.goto("/matter/api/provider-session");
+  await page.goto(`${MATTER_BASE_PATH}/api/provider-session`);
   const savedStatus = await page.evaluate(() => JSON.parse(document.body.textContent ?? "null"));
   expect(savedStatus).toMatchObject({ available: true, credentialPresent: true, resetRequired: false });
   expect(await page.evaluate(() => document.cookie)).not.toContain(PROVIDER_SESSION_COOKIE);
-  await page.goto("/matter");
+  await page.goto(MATTER_BASE_PATH);
   await expect(page.locator(".matter-canvas")).toHaveAttribute("data-layout-ready", "true");
 
-  const savedTest = await page.evaluate(async (body) => {
-    const response = await fetch("/matter/api/provider-session", {
+  const savedTest = await page.evaluate(async ({ body, path }) => {
+    const response = await fetch(path, {
       method: "POST",
       headers: { accept: "application/json", "content-type": "application/json" },
       credentials: "same-origin",
@@ -68,9 +71,12 @@ test("saves a real HttpOnly lease, calls through it, and survives reload", async
     });
     return { status: response.status, body: await response.json() };
   }, {
-    protocolVersion: "4",
-    action: "test",
-    endpoint: "https://matter-e2e-provider.com/v1",
+    path: `${MATTER_BASE_PATH}/api/provider-session`,
+    body: {
+      protocolVersion: "4",
+      action: "test",
+      endpoint: "https://matter-e2e-provider.com/v1",
+    },
   });
   expect(savedTest).toEqual({
     status: 200,

@@ -26,6 +26,7 @@
     "test:watch": "vitest",
     "test:e2e": "node scripts/run-e2e.mjs",
     "test:e2e:provider-session": "env MATTER_E2E_PROVIDER_SESSION_FIXTURE=true node scripts/run-e2e.mjs e2e/provider-session-cookie.spec.ts",
+    "test:e2e:provider-session:dotted": "env MATTER_E2E_PROVIDER_SESSION_FIXTURE=true MATTER_E2E_PROVIDER_SESSION_DOTTED_BASE_PATH=true node scripts/run-e2e.mjs e2e/provider-session-cookie.spec.ts",
     "test:e2e:branch": "env NEXT_PUBLIC_MATTER_PREVIEW_BRANCH=true node scripts/run-e2e.mjs e2e/branch-api.spec.ts e2e/preview-branch.spec.ts e2e/node-action-geometry.spec.ts",
     "test:e2e:preview-branch": "env NEXT_PUBLIC_MATTER_PREVIEW_BRANCH=true node scripts/run-e2e.mjs e2e/preview-branch.spec.ts",
     "test:receipt": "env MATTER_BASE_PATH=/matter MATTER_PERFORMANCE_FIXTURE=true npm run build && env MATTER_BASE_PATH=/matter MATTER_PERFORMANCE_FIXTURE=true MATTER_RUN_PERFORMANCE_RECEIPT=true node scripts/run-e2e.mjs e2e/rooted-performance.spec.ts --config=playwright.production.config.ts",

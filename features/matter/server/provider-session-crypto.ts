@@ -294,7 +294,7 @@ function isSafeCookiePathBase(value: string): boolean {
   return segments.every((segment) => (
     segment !== "." &&
     segment !== ".." &&
-    /^[A-Za-z0-9_-]+$/u.test(segment)
+    /^[A-Za-z0-9._-]+$/u.test(segment)
   ));
 }
 

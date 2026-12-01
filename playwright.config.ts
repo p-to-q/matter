@@ -22,6 +22,12 @@ if (
 }
 const localOrigin = `http://127.0.0.1:${requestedPort}`;
 const providerSessionE2e = process.env.MATTER_E2E_PROVIDER_SESSION_FIXTURE === "true";
+const providerSessionE2eDottedBasePath =
+  process.env.MATTER_E2E_PROVIDER_SESSION_DOTTED_BASE_PATH === "true";
+if (providerSessionE2eDottedBasePath && !providerSessionE2e) {
+  throw new Error("The dotted provider-session base path requires its explicit E2E fixture.");
+}
+const matterBasePath = providerSessionE2eDottedBasePath ? "/matter.v2" : "/matter";
 
 export default defineConfig({
   testDir: "./e2e",
@@ -63,7 +69,7 @@ export default defineConfig({
     command: `npm run dev -- --hostname 127.0.0.1 --port ${requestedPort}`,
     env: {
       ...process.env,
-      MATTER_BASE_PATH: "/matter",
+      MATTER_BASE_PATH: matterBasePath,
       MATTER_PERFORMANCE_FIXTURE: "true",
       MATTER_TRANSCRIPTION_ADAPTER: "fixture",
       MATTER_FIXTURE_ADMISSION_TRANSCRIPT: "呃，我觉得我觉得这个方案可以但是它的实现事件比预期长",
@@ -92,7 +98,7 @@ export default defineConfig({
           }
         : {}),
     },
-    url: `${localOrigin}/matter`,
+    url: `${localOrigin}${matterBasePath}`,
     reuseExistingServer: false,
     // SIGTERM, not a hard kill: the command runs the server behind an `npm run`
     // wrapper, and killing the wrapper outright orphans the server it started,
