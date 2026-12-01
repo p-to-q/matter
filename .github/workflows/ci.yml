@@ -53,5 +53,7 @@ jobs:
       - name: Qualify compiled-page database recovery
         run: node scripts/prove-recovery-next.mjs --source-inventory test-results/ci-build-inputs.sha256
       - run: npm run test:e2e
+      - name: Verify provider-session Cookie round-trip
+        run: npm run test:e2e:provider-session
       - name: Qualify API-backed Branch and zoom-responsive passage actions
         run: npm run test:e2e:branch
