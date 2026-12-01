@@ -1003,16 +1003,17 @@ per-lease `scopeId` to `credentialId` only so the browser can confirm exact save
 ownership; provider profile, model, key, and sealed token stay hidden.
 
 The unsealed profile is request-local and is never rediscovered at runtime. Its
-candidate can supply the already-public repair, label, and Inquiry surfaces even
-when the corresponding managed adapter is disabled. Elastic and Text Swap still
-require their independent product gate. Only a live managed gate contributes
-managed candidates to the same request. The opaque `scopeId`, never key,
-endpoint, or provider-authored model text, separates disposable candidate health, drain, and label-cache
-ownership. A healthy user candidate is first; repeated transport failures cool
-only that scope and let a healthy managed candidate go first until the short
-cooldown expires. Scenario governors remain global across managed and user
-credentials. A saved configuration cannot promote Elastic, Text Swap, or any
-other capability whose independent product gate is closed.
+candidate can supply Branch, repair, label, and Inquiry even when the
+corresponding managed adapter is disabled; the Branch presentation entry remains
+controlled by its Preview build flag. Elastic and Text Swap still require their
+independent product gate. Only a live managed gate contributes managed
+candidates to the same request. The opaque `scopeId`, never key, endpoint, or
+provider-authored model text, separates disposable candidate health, drain, and
+label-cache ownership. A healthy user candidate is first; repeated transport
+failures cool only that scope and let a healthy managed candidate go first until
+the short cooldown expires. Scenario governors remain global across managed and
+user credentials. A saved configuration cannot promote Elastic, Text Swap, or
+any other capability whose independent product gate is closed.
 
 ## Private commands
 
