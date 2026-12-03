@@ -17,6 +17,26 @@ Forecloses: what this makes harder or impossible
 
 ---
 
+## 2026-12-04 — Latin material uses Source Sans 3 Regular
+
+Changed: canonical material text and its split projection share a self-hosted,
+static weight-400 Latin subset. English and German use the same face. Controls
+and other interface text keep their existing typography. Characters outside the
+Latin subset keep the original material fallback; covered shared punctuation
+(including curly quotes, em dash and ellipsis) uses Source in every language.
+Mixed-font baselines follow the browser and are remeasured on font settlement.
+Sliced inline decoration keeps wrapped Latin selections aligned without adding
+a permanent element to each material node. Transient labels resolve the same
+responsive size token as text and projection, including after font failure and
+viewport changes.
+
+Why: make Latin material calmer to read while keeping selection, measured layout,
+and mixed-script material on their existing rendering and geometry owners.
+
+Forecloses: a global font replacement, per-language typography preferences, and
+font state entering the material document or command history. The original
+128 KiB emitted-font ceiling remains unchanged.
+
 ## 2026-11-02 — passage controls follow bounded camera zoom
 
 Changed: the local action carrier, glyphs, padding and fog follow camera zoom.

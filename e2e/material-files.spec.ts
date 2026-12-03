@@ -132,7 +132,8 @@ test("an index passage lands at the browser's visual centre, including a repeate
   const target = page.locator(`[data-layout-node-id="${nodeId}"] .spatial-thought__text`);
   await target.evaluate((element) => {
     element.style.width = "300px";
-    element.style.fontSize = "64px";
+    // The material size token also owns its transient selection label.
+    element.style.setProperty("--material-font-size", "64px");
   });
   await row.locator(".material-file__open").click();
   await expectThoughtAtVisualCentre(page, nodeId);

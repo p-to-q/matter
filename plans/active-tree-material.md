@@ -1,5 +1,90 @@
 # Plan: Matter first release
 
+## Material Latin typography — 2026-12-04
+
+```text
+Outcome:    English and German material use Source Sans 3 Regular, with clear
+            reading and the same precise Lasso/Elastic address after font load
+Boundary:   render-edge font composition, local asset delivery, geometry proof
+Invariants: original UI and faces outside the subset; canonical plain-text DOM;
+            matching material/projection typography; unchanged artifact budgets
+Proof:      script/locale coverage, CJK face and wrapping parity, delayed/failed font
+            settlement, Lasso/Elastic browser journeys, full repository check
+Non-goals:  UI redesign, language preferences, material schema or provider work
+```
+
+The owner selected Source Sans 3 at weight 400 after equal-width English and
+German samples and actual local canvas comparisons. Use one material-only face
+stack for canonical text and its split projection; leave `--matter-face` and
+all existing UI consumers intact. Font availability is rendering state, not a
+material command, preference, or history field. Keep existing font completion
+and error invalidation as the only geometry publication path.
+
+Browser proof reopened the initial zero-pixel CJK baseline freeze: local-font
+aliases preserve glyph identity but use different vertical metrics from the
+native platform face, and a space-only alias also depends on load order. Reject
+that extra face rather than owning a second platform metric system. Use the
+original stack directly after the Latin subset. Characters outside the declared
+subset retain their original faces; pure CJK without covered punctuation retains
+line wrapping and block line height. Covered shared punctuation, including curly
+quotes, em dash and ellipsis in Chinese, belongs to Source regardless of locale.
+Text content stays unchanged; inline range boxes and glyph baselines can shift
+as the Latin face settles. The
+existing font epoch invalidation must remeasure selection against that result.
+Verify actual platform faces rather than claiming identical pixels everywhere.
+
+A 1280px German selection exposed a 25.73px horizontal mismatch: cloned
+inline decoration changed Chromium pretty wrapping when the selected label
+appeared. Use sliced decoration consistently on the conditional canonical label
+and each projection partition. Keep the complete hidden witness remainder and
+neutral canonical/projection Range parity strict. The fallback still paints
+while measured row paths are unavailable; selection adds no text-box inputs.
+A permanent canonical wrapper solved parity but added 2,000 elements to the
+large-material fixture and exceeded the 4,700-element ceiling. Reject that
+approach: ordinary canonical text, measurement replicas and the bootstrap
+glimpse retain their original plain-text structure and performance budget.
+
+The failed-font width cycle exposed a separate inherited-size defect: after
+1280 → 1120 → 1280, the root resolved 28.16px but its inline label retained
+24.64px from the narrower viewport. Explicit `font: inherit` and `font-size:
+100%` did not settle it. Resolve one shared material size token on both text
+owners and their labels, preserving the existing root clamp, 24px/22px narrow
+breakpoints and 17px child size. This keeps the browser's viewport dependency
+explicit without a second font loader, failure state or coordinate adjustment.
+The regression compares font size, line height, node geometry and pointer
+Lasso projection after both delayed delivery and failed-font width cycles,
+including a cycle with a live selection label.
+
+Self-host one renamed OFL-compliant static subset through `next/font/local`.
+Disable automatic Arial fallback and preloading: Unicode coverage bounds which
+characters the new face can own. Rendering-edge calibration may request the face
+even when visible material has no Latin letters; absence of a preload is not a
+promise that CJK canvases never fetch the subset.
+The immutable hashed asset follows Next's normal cache; a blocked or delayed
+load uses the original material fallback and remeasures on settlement. Preserve
+the 128 KiB total emitted font ceiling and record source hash, license, coverage,
+and reproducible build instructions with the asset.
+
+The production loader emits `[hash].woff2` when both preload and automatic
+fallback adjustment are disabled; `-s` denotes size-adjust, not content hashing
+(`next/dist/build/webpack/loaders/next-font-loader/index.js`). Accept all four
+hashed suffix combinations in the delivery validator and retain rejection of
+unhashed or malformed names. No byte ceiling changes.
+
+Local acceptance (2026-12-04): `npm run check` passes, including 5,575 unit
+assertions and nine Wiki qualification tests, type/lint, production build and
+runtime budgets. Full `npm run test:e2e -- --retries=0`: 343 passed, 24 existing
+feature-gated skips. `npm run test:e2e:branch -- --retries=0`: 10 passed, one
+main-only skip. The five new typography journeys prove exact font ownership,
+unchanged UI pixels, CJK face/wrapping parity, selection/no-selection Range
+parity and delayed/failed-font resize recovery. Manual EN/DE desktop and 390px
+review confirmed material typography and the fresh-page structural paint
+handoff; an independent review inspected the multiline fallback screenshot.
+Initial runtime is 394.0 KiB gzip and emitted fonts total 128,064 bytes, inside
+the unchanged 396 KiB and 131,072-byte ceilings. This is local acceptance;
+remote checks, merge and actual production delivery need separate receipts.
+
+
 ## Branch API — 2026-11-02
 
 ```text
