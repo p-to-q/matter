@@ -11,6 +11,8 @@
   --header-face: "SFMono-Regular", "SF Mono", "Roboto Mono", "Noto Sans Mono CJK SC", "Noto Sans Mono", ui-monospace, monospace;
   --display-face: var(--font-plantin-now), "Iowan Old Style", "Songti SC", serif;
   --matter-face: "Hiragino Sans GB", "Hiragino Sans", "PingFang SC", "Source Han Sans SC", sans-serif;
+  --material-face: var(--font-material-latin), var(--matter-face);
+  --material-root-font-size: clamp(22px, 2.2vw, 34px);
   --sidebar-width: 304px;
   --shell-gutter: 10px;
   --instrument-size: 48px;
@@ -111,8 +113,16 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-o
 .matter-canvas:not([data-layout-revealed="true"]) .spatial-thought { visibility: hidden; pointer-events: none; }
 .matter-canvas:not([data-layout-revealed="true"]) .spatial-thought:first-child { visibility: visible; opacity: .62; }
 .spatial-thought[data-layout-node-id]:not([data-thought-id]) { display: none; }
-.spatial-thought__text { --material-text-color: var(--ink); position: relative; z-index: 1; display: block; width: 100%; margin: 0; padding: 0; border: 0; background: transparent; color: var(--material-text-color); font: 400 clamp(22px, 2.2vw, 34px)/1.62 var(--matter-face); letter-spacing: 0; overflow-wrap: anywhere; text-align: center; text-wrap: pretty; cursor: inherit; user-select: text; }
-.spatial-thought__label { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.spatial-thought__text,
+.language-split-projection { --material-font-size: var(--material-root-font-size); }
+.spatial-thought[data-parent-id] .spatial-thought__text,
+.spatial-thought[data-parent-id] .language-split-projection { --material-font-size: 17px; }
+.spatial-thought__text { --material-text-color: var(--ink); position: relative; z-index: 1; display: block; width: 100%; margin: 0; padding: 0; border: 0; background: transparent; color: var(--material-text-color); font: 400 var(--material-font-size)/1.62 var(--material-face); letter-spacing: 0; overflow-wrap: anywhere; text-align: center; text-wrap: pretty; cursor: inherit; user-select: text; }
+/* Slice keeps selection paint from changing pretty wrapping. Resolve the same
+   size on transient labels: Chromium can retain inherited vw metrics after a
+   failed face and resize. Ordinary material needs no extra inline element. */
+.spatial-thought__label,
+.language-split-label { font: inherit; font-size: var(--material-font-size); -webkit-box-decoration-break: slice; box-decoration-break: slice; }
 .matter-shell::selection,
 .matter-shell ::selection { background: rgba(var(--selection-control-rgb),var(--address-density-native)); text-shadow: none; }
 .spatial-thought[data-selected="true"] .spatial-thought__text { --material-text-color: var(--ink); }
@@ -140,7 +150,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-o
 .spatial-thought[data-drag-source="true"] { z-index: 12; }
 .spatial-thought[data-drag-source="true"] .spatial-thought__text { opacity: .48; pointer-events: none; transform: translate3d(var(--node-drag-x, 0), var(--node-drag-y, 0), 0); }
 .matter-shell[data-view="full"][data-canvas-mode="material"] .spatial-thought[data-selected="true"][data-movable="true"] .spatial-thought__text { cursor: grab; }
-.spatial-thought[data-parent-id] .spatial-thought__text { --material-text-color: var(--muted); font-size: 17px; font-weight: 400; line-height: 1.72; letter-spacing: 0; }
+.spatial-thought[data-parent-id] .spatial-thought__text { --material-text-color: var(--muted); font-weight: 400; line-height: 1.72; letter-spacing: 0; }
 /* The box is the pointer's own ratio (`--picture-w` and `--picture-h`, set from the pointer alone) at a height no taller than the cap, so a tall picture is narrower rather than taller and nothing is cropped. It holds its place whether the bytes are loading, shown, or missing. */
 .passage-picture { --picture-cap: min(320px, 60vh); --plate-base: var(--paper); display: flex; width: min(100%, var(--picture-cap), calc(var(--picture-cap) * var(--picture-w, 4) / var(--picture-h, 3))); margin: 10px auto 0; align-items: center; justify-content: center; overflow: hidden; border-radius: 6px; user-select: none; }
 .point-talk .passage-picture { --plate-base: var(--paper-solid); }
@@ -156,9 +166,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-o
 .spatial-thought[data-context-restore-target="true"] .spatial-thought__text { pointer-events: auto; }
 @media (hover: hover) { .spatial-thought[data-context-restore-target="true"] .spatial-thought__text:hover { opacity: .72; } }
 .spatial-thought[data-context-restore-target="true"] .spatial-thought__text:focus { opacity: .72; }
-.language-split-projection { --split-depth: 0px; --split-pocket-top: 0px; --split-pocket-depth: 0px; position: absolute; z-index: 7; inset: 0 auto auto 0; width: 100%; height: 0; color: var(--ink); font: inherit; font-size: clamp(22px, 2.2vw, 34px); font-family: var(--matter-face); font-weight: 400; line-height: 1.62; letter-spacing: 0; opacity: 0; pointer-events: none; user-select: none; }
+.language-split-projection { --split-depth: 0px; --split-pocket-top: 0px; --split-pocket-depth: 0px; position: absolute; z-index: 7; inset: 0 auto auto 0; width: 100%; height: 0; color: var(--ink); font: inherit; font-size: var(--material-font-size); font-family: var(--material-face); font-weight: 400; line-height: 1.62; letter-spacing: 0; opacity: 0; pointer-events: none; user-select: none; }
 .language-split-projection::before { position: absolute; z-index: -1; top: var(--split-pocket-top); left: 0; width: 100%; height: var(--split-pocket-depth); background: transparent; content: ""; opacity: 0; }
-.spatial-thought[data-parent-id] .language-split-projection { color: var(--muted); font-size: 17px; line-height: 1.72; letter-spacing: 0; }
+.spatial-thought[data-parent-id] .language-split-projection { color: var(--muted); line-height: 1.72; letter-spacing: 0; }
 /* Witness, slot, and moving partition are real in-flow blocks. The slot is
    block height rather than a translate, so the moving partition genuinely
    reflows at the full column width and its line boxes are the truth the
@@ -345,15 +355,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-o
 }
 
 @media (max-width: 767px) {
-  :root { --instrument-size: 48px; }
+  :root { --instrument-size: 48px; --material-root-font-size: 24px; }
   .matter-header { top: 25.5px; left: 18px; }
                 .matter-guidance,
   .lasso-selection-count { font-size: 11px; line-height: 16px; letter-spacing: .45px; }
   .matter-guidance { bottom: 16px; left: 16px; max-width: calc(100% - 102px); }
   .lasso-selection-count { top: 16px; left: 16px; }
   .matter-document { --matter-column-width: 280px; --matter-column-gap: 64px; --matter-sibling-gap: 30px; --matter-canvas-anchor-x: -28px; --matter-ruling-cell-height: 172px; }
-  .spatial-thought__text { font-size: 24px; }
-  .spatial-thought > .language-split-projection { font-size: 24px; }
   .tool-rail { top: 54%; right: 16px; width: 60px; padding: 6px; border-radius: 20px; transform: translateY(-50%); }
   .tool-rail__button { width: 72px; height: 48px; }
   .stretch-handle { height: 44px; }
@@ -369,8 +377,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-o
    browser receipt measures, and it keeps the wider column. */
 @media (max-width: 389px) {
   .matter-document { --matter-column-width: 236px; --matter-column-gap: 56px; --matter-canvas-anchor-x: -34px; --matter-ruling-cell-height: 160px; }
-  .spatial-thought__text { font-size: 22px; }
-  .spatial-thought > .language-split-projection { font-size: 22px; }
+  :root { --material-root-font-size: 22px; }
   .tool-rail { right: 12px; }
 }
 

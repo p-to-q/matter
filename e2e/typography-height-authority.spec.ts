@@ -704,6 +704,16 @@ test.describe("production typography height authority", () => {
 });
 
 async function installAuthority(page: Page): Promise<void> {
+  // These synchronous authority proofs assume settled faces, including Latin
+  // first introduced by a probe. Font loading itself has separate failure and
+  // delayed-delivery journeys in material-typography.spec.ts.
+  await page.evaluate(async () => {
+    const material = document.querySelector(".spatial-thought__text");
+    if (material === null) throw new Error("Material typography is unavailable.");
+    const style = getComputedStyle(material);
+    await document.fonts.load(`${style.fontWeight} ${style.fontSize} ${style.fontFamily}`, "Matter 语言");
+    await document.fonts.ready;
+  });
   const [ledgerSource, authoritySource] = await Promise.all([
     readFile(resolve(process.cwd(), "features/matter/layout/typography-height-ledger.ts"), "utf8"),
     readFile(resolve(process.cwd(), "features/matter/components/typography-height-authority.ts"), "utf8"),

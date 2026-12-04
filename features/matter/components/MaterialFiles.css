@@ -236,6 +236,10 @@
 .material-files__profile { display: grid; width: 100%; min-height: 60px; grid-template-columns: 32px minmax(0,1fr) auto; align-items: center; gap: 11px; padding: 12px 6px 12px 4px; border-top: 1px solid var(--index-line); color: inherit; }
 .material-files__profile-copy { display: grid; min-width: 0; gap: 5px; }
 .material-files__profile-name { overflow: hidden; color: var(--index-ink); font: 600 13px/1.15 var(--matter-face); letter-spacing: 0; text-overflow: ellipsis; white-space: nowrap; }
+/* Only the Latin identity name shares the material face; navigation and status
+   retain their interface typography. Regular is the one shipped Latin weight. */
+.material-files__profile-name:lang(en),
+.material-files__profile-name:lang(de) { font: 400 14px/1.15 var(--material-face); }
 .material-files__profile-meta { display: flex; min-width: 0; align-items: center; gap: 6px; overflow: hidden; color: var(--index-faint); font: 9px/1 var(--mono); letter-spacing: .05em; white-space: nowrap; }
 .material-files__profile-action { display: grid; width: 36px; height: 36px; padding: 0; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--active); cursor: pointer; transition: color 130ms ease, background 130ms ease; }
 .material-files__profile-action svg { width: 14px; height: 14px; }

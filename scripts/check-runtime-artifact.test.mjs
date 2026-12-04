@@ -228,6 +228,22 @@ test("requires cache-safe hashed WASM and next/font output", () => {
   assert.match(failures, /not emitted through next\/font/u);
 });
 
+test("accepts hashed next/font output with independent fallback and preload suffixes", () => {
+  const metrics = validMetrics();
+  metrics.fontAssets = [
+    "media/1234567890abcdef.woff2",
+    "media/1234567890abcdef.p.woff2",
+    "media/1234567890abcdef-s.woff2",
+    "media/1234567890abcdef-s.p.woff2",
+  ];
+  assert.deepEqual(inspectRuntimeArtifact(metrics).failures, []);
+  for (const asset of ["media/1234.woff2", "media/material.woff2", "media/12345678-s-s.woff2"]) {
+    const invalid = validMetrics();
+    invalid.fontAssets = [asset];
+    assert.match(inspectRuntimeArtifact(invalid).failures.join("\n"), /not emitted through next\/font/u);
+  }
+});
+
 test("keeps seed localization in exactly one lazy browser chunk", () => {
   const missing = validMetrics();
   missing.seedLocalizationAssets = [];
