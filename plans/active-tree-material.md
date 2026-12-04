@@ -1,5 +1,169 @@
 # Plan: Matter first release
 
+## Material Latin typography — 2026-12-04
+
+```text
+Outcome:    English and German material use Source Sans 3 Regular, with clear
+            reading and the same precise Lasso/Elastic address after font load
+Boundary:   render-edge font composition, local asset delivery, geometry proof
+Invariants: original UI and faces outside the subset; canonical plain-text DOM;
+            matching material/projection typography; unchanged artifact budgets
+Proof:      script/locale coverage, CJK face and wrapping parity, delayed/failed font
+            settlement, Lasso/Elastic browser journeys, full repository check
+Non-goals:  UI redesign, language preferences, material schema or provider work
+```
+
+The owner selected Source Sans 3 at weight 400 after equal-width English and
+German samples and actual local canvas comparisons. Use one material-only face
+stack for canonical text and its split projection; leave `--matter-face` and
+all existing UI consumers intact. Font availability is rendering state, not a
+material command, preference, or history field. Keep existing font completion
+and error invalidation as the only geometry publication path.
+
+Browser proof reopened the initial zero-pixel CJK baseline freeze: local-font
+aliases preserve glyph identity but use different vertical metrics from the
+native platform face, and a space-only alias also depends on load order. Reject
+that extra face rather than owning a second platform metric system. Use the
+original stack directly after the Latin subset. Characters outside the declared
+subset retain their original faces; pure CJK without covered punctuation retains
+line wrapping and block line height. Covered shared punctuation, including curly
+quotes, em dash and ellipsis in Chinese, belongs to Source regardless of locale.
+Text content stays unchanged; inline range boxes and glyph baselines can shift
+as the Latin face settles. The
+existing font epoch invalidation must remeasure selection against that result.
+Verify actual platform faces rather than claiming identical pixels everywhere.
+
+A 1280px German selection exposed a 25.73px horizontal mismatch: cloned
+inline decoration changed Chromium pretty wrapping when the selected label
+appeared. Use sliced decoration consistently on the conditional canonical label
+and each projection partition. Keep the complete hidden witness remainder and
+neutral canonical/projection Range parity strict. The fallback still paints
+while measured row paths are unavailable; selection adds no text-box inputs.
+A permanent canonical wrapper solved parity but added 2,000 elements to the
+large-material fixture and exceeded the 4,700-element ceiling. Reject that
+approach: ordinary canonical text, measurement replicas and the bootstrap
+glimpse retain their original plain-text structure and performance budget.
+
+The failed-font width cycle exposed a separate inherited-size defect: after
+1280 → 1120 → 1280, the root resolved 28.16px but its inline label retained
+24.64px from the narrower viewport. Explicit `font: inherit` and `font-size:
+100%` did not settle it. Resolve one shared material size token on both text
+owners and their labels, preserving the existing root clamp, 24px/22px narrow
+breakpoints and 17px child size. This keeps the browser's viewport dependency
+explicit without a second font loader, failure state or coordinate adjustment.
+The regression compares font size, line height, node geometry and pointer
+Lasso projection after both delayed delivery and failed-font width cycles,
+including a cycle with a live selection label.
+
+Self-host one renamed OFL-compliant static subset through `next/font/local`.
+Disable automatic Arial fallback and preloading: Unicode coverage bounds which
+characters the new face can own. Rendering-edge calibration may request the face
+even when visible material has no Latin letters; absence of a preload is not a
+promise that CJK canvases never fetch the subset.
+The immutable hashed asset follows Next's normal cache; a blocked or delayed
+load uses the original material fallback and remeasures on settlement. Preserve
+the 128 KiB total emitted font ceiling and record source hash, license, coverage,
+and reproducible build instructions with the asset.
+
+The production loader emits `[hash].woff2` when both preload and automatic
+fallback adjustment are disabled; `-s` denotes size-adjust, not content hashing
+(`next/dist/build/webpack/loaders/next-font-loader/index.js`). Accept all four
+hashed suffix combinations in the delivery validator and retain rejection of
+unhashed or malformed names. No byte ceiling changes.
+
+Local acceptance (2026-12-04): `npm run check` passes, including 5,575 unit
+assertions and nine Wiki qualification tests, type/lint, production build and
+runtime budgets. Full `npm run test:e2e -- --retries=0`: 343 passed, 24 existing
+feature-gated skips. `npm run test:e2e:branch -- --retries=0`: 10 passed, one
+main-only skip. The five new typography journeys prove exact font ownership,
+unchanged UI pixels, CJK face/wrapping parity, selection/no-selection Range
+parity and delayed/failed-font resize recovery. Manual EN/DE desktop and 390px
+review confirmed material typography and the fresh-page structural paint
+handoff; an independent review inspected the multiline fallback screenshot.
+Initial runtime is 394.0 KiB gzip and emitted fonts total 128,064 bytes, inside
+the unchanged 396 KiB and 131,072-byte ceilings. This is local acceptance;
+remote checks, merge and actual production delivery need separate receipts.
+
+
+### Font delivery consistency guard — 2026-12-04
+
+```text
+Outcome:    ordinary repository checks reject mismatched font bytes or character declarations
+Boundary:   repository doctor compares the generated font receipt with its asset, license and Next loader
+Invariants: material-only typography and runtime budgets stay fixed; no browser or model state is added
+Proof:      focused Node tests for valid delivery, tampering, missing inputs and mismatched Unicode coverage
+Non-goals:  another font parser, replacing the reproducible Python build, or changing production merge policy
+```
+
+The generated coverage receipt and `next/font/local` Unicode declaration are
+currently compared only during manual acceptance. `npm run doctor` must also
+bind the font bytes and license digest to that receipt and compare its coverage
+with the loader's literal declaration. This is a cheap source-input check;
+actual glyph/shaping proof remains with the pinned rebuild and browser journeys,
+and the production build retains ownership of aggregate resource budgets.
+
+Independent inspection also reproduced a CLI path-collision defect: supplying
+`--coverage` equal to the derived font path let a dictionary replace the font's
+pending bytes with JSON and still report success. Preflight all three outputs
+before building or writing, refuse aliases with either input or another output
+(including symbolic and existing hard links), and keep `--check` read-only.
+Focused CLI tests verify rejected cases leave existing bytes and mtimes intact.
+
+Final focused acceptance: nine Node guard tests pass, including case-insensitive
+CSS descriptor duplication and rejection of an explicit replacement fallback;
+seven CLI output-safety tests pass. The pinned rebuild still reproduces the
+original font, license and coverage receipt byte-for-byte with 19,782 shaping
+comparisons. Independent Chromium inspection confirms child/grandchild 17px
+sizes, canonical/projection geometry parity, ignored accessibility projections,
+and unchanged actual fallback faces for Cyrillic, Greek, Arabic, Hebrew,
+Devanagari, Korean, Chinese and Japanese samples on the review Mac. This is not
+cross-browser qualification. Runtime code and asset bytes did not change in
+this maintenance follow-up, so the preceding full browser/build acceptance
+remains applicable; rerun the focused Node/architecture/artifact checks,
+doctor, docs and lint before pushing.
+
+
+### Sidebar identity and interface font isolation — 2026-12-04
+
+```text
+Outcome:    the English/German local identity reads as a quiet signature; directory and controls keep their existing typography
+Boundary:   the profile-name CSS rule only, plus font-isolation browser proof
+Invariants: Chinese/Japanese identity names, directory labels/editors, status text and settings retain their existing faces
+Proof:      actual sidebar comparison; English/German and CJK identity glyph ownership; transient interface parity with the original material stack
+Non-goals:  another font asset or weight, sidebar redesign, renaming UI tokens, changing material or persistence state
+```
+
+The owner's subsequent review distinguishes the bottom local identity from the
+navigable directory. Compare Source Sans 3 Regular at 14px for the English and
+German identity name with the existing 13px, weight-600 platform face. The
+identity may share the existing material face, but the row labels, canvas title,
+rename/search fields, durability line, menus and settings remain interface text.
+Use inherited BCP 47 `:lang()` matching at that one label; do not make a UI-wide
+language-specific font rule or add locale state. Preserve the existing CJK name
+rule. Extend the original-stack comparison to transient interface states rather
+than adding a second CSS-policy parser.
+
+Acceptance: all eight typography browser journeys pass without retries. The new
+English/German journeys check the actual identity face and preserve exact
+interface font, bounds and pixel parity through canvas renaming, directory
+renaming/search, archive, settings and Model API. The CJK journey covers
+Simplified Chinese, Traditional Chinese and Japanese. Screenshot captures run
+serially because animation suppression is page-wide; the Model API comparison
+uses an opaque test backdrop to exclude intentionally rewrapped material behind
+its translucent surface. No pixel tolerance or production appearance override
+was introduced. Independent source review passes.
+
+Manual desktop English/German comparison and the 375px German drawer confirm
+the quieter identity and a fully visible, untruncated name. Focused ESLint,
+`git diff --check`, doctor, docs, production build/runtime budgets and typecheck
+pass. The build first stopped for the existing Next.js 16.4.3 security upgrade
+reminder; its requested retry completed with the warning still reported. That
+dependency maintenance remains separate from this typography slice. Initial
+runtime stays at 394.0 KiB gzip, emitted fonts at 128,064 bytes, with no new
+font, dependency or state owner. This proof is Chromium/macOS, not a claim of
+cross-browser or production acceptance.
+
+
 ## Branch API — 2026-11-02
 
 ```text

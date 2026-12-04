@@ -5028,38 +5028,42 @@ function LanguageSplitProjection({
             it, including the canonical remainder it shares its last line with,
             so splitting the flow cannot move a line the grip does not own. */}
         <span className="language-split-witness">
-          <span className="language-split-before-copy language-split-block--before">{projection.before}</span>
-          {movingHandle === "top" ? null : (
-            <>
-              <span className="language-split-address-copy">
-                <span className="language-split-selected-copy language-split-block--selected">{projection.selected}</span>
-                <span className="language-split-seam">{projection.visibleOuterSeam}</span>
-              </span>
-              <span className="language-split-seam-tail">{projection.outerSeamTail}</span>
-            </>
-          )}
-          <span aria-hidden="true" className="language-split-witness-tail">
-            {movingHandle === "top"
-              ? `${projection.selected}${projection.outerSeam}${projection.after}`
-              : projection.after}
+          <span className="language-split-label">
+            <span className="language-split-before-copy language-split-block--before">{projection.before}</span>
+            {movingHandle === "top" ? null : (
+              <>
+                <span className="language-split-address-copy">
+                  <span className="language-split-selected-copy language-split-block--selected">{projection.selected}</span>
+                  <span className="language-split-seam">{projection.visibleOuterSeam}</span>
+                </span>
+                <span className="language-split-seam-tail">{projection.outerSeamTail}</span>
+              </>
+            )}
+            <span aria-hidden="true" className="language-split-witness-tail">
+              {movingHandle === "top"
+                ? `${projection.selected}${projection.outerSeam}${projection.after}`
+                : projection.after}
+            </span>
           </span>
         </span>
         <span className="language-split-slot" />
         {/* The moving partition is its own full-width block, so it reflows for
             real instead of inheriting the witness's line breaking. */}
         <span className="language-split-moving">
-          {movingHandle === "top" ? (
-            <>
-              <span className="language-split-address-copy">
-                <span className="language-split-selected-copy language-split-block--selected">{projection.selected}</span>
-                <span className="language-split-seam">{projection.visibleOuterSeam}</span>
-              </span>
-              <span className="language-split-seam-tail">{projection.outerSeamTail}</span>
-            </>
-          ) : null}
-          {projection.hasAfter ? (
-            <span className="language-split-block--after">{projection.after}</span>
-          ) : null}
+          <span className="language-split-label">
+            {movingHandle === "top" ? (
+              <>
+                <span className="language-split-address-copy">
+                  <span className="language-split-selected-copy language-split-block--selected">{projection.selected}</span>
+                  <span className="language-split-seam">{projection.visibleOuterSeam}</span>
+                </span>
+                <span className="language-split-seam-tail">{projection.outerSeamTail}</span>
+              </>
+            ) : null}
+            {projection.hasAfter ? (
+              <span className="language-split-block--after">{projection.after}</span>
+            ) : null}
+          </span>
         </span>
       </span>
     </div>

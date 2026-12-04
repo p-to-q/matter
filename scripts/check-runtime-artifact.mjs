@@ -173,7 +173,9 @@ export function inspectRuntimeArtifact(metrics) {
     }
   }
   for (const asset of metrics.fontAssets) {
-    if (!/(?:^|\/)[a-f0-9]{8,}-s(?:\.p)?\.woff2$/u.test(asset)) {
+    // Next adds -s only for size-adjust fallback and .p only for preloading.
+    // Neither suffix is required for a content-hashed local font.
+    if (!/(?:^|\/)[a-f0-9]{8,}(?:-s)?(?:\.p)?\.woff2$/u.test(asset)) {
       failures.push(`Font asset ${asset} is not emitted through next/font with a content hash.`);
     }
   }

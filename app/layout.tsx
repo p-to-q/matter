@@ -28,6 +28,19 @@ const plantinNow = localFont({
   weight: "200 900",
 });
 
+const materialLatin = localFont({
+  adjustFontFallback: false,
+  declarations: [{
+    prop: "unicode-range",
+    value: "U+0020-007E,U+00A0-017F,U+0300-030D,U+030F-0313,U+0315,U+0318-0320,U+0323-032A,U+032C,U+032E-0332,U+0334,U+0337-033D,U+0340,U+0342-0345,U+034F,U+0357-0358,U+035C,U+035E-035F,U+0361,U+1E9E,U+2007,U+2009-200B,U+2010-201E,U+2020-2023,U+2026,U+202F-2033,U+2035,U+2039-203A,U+203C-203F,U+2044,U+2047-204A,U+20AC,U+2122",
+  }],
+  display: "swap",
+  preload: false,
+  src: "../public/matter-material/MatterMaterialLatin-Regular.woff2",
+  variable: "--font-material-latin",
+  weight: "400",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(MATTER_PUBLIC_ORIGIN),
   title: {
@@ -87,7 +100,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
   return (
     <html
-      className={`${departureMono.variable} ${plantinNow.variable}`}
+      className={`${departureMono.variable} ${plantinNow.variable} ${materialLatin.variable}`}
       lang="en"
       suppressHydrationWarning
     >
