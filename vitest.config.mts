@@ -23,6 +23,7 @@ export default defineConfig({
     // `node:test`, so `npm test` hands exactly these files to `node --test`.
     // A new one belongs in both lists or Vitest reports it as an empty suite.
     exclude: [
+      "scripts/check-material-font.test.mjs",
       "scripts/check-markdown-links.test.mjs",
       "scripts/check-deployment.test.mjs",
       "scripts/check-vercel-config.test.mjs",
