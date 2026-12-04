@@ -17,6 +17,18 @@ Forecloses: what this makes harder or impossible
 
 ---
 
+## 2026-12-04 — the Latin local identity shares the material face
+
+Changed: the bottom index identity uses Source Sans 3 Regular at 14px in
+English and German. CJK identities, directory/navigation labels, rename and
+search fields, settings and the durability line retain their existing typography.
+
+Why: the local name is a quiet signature beside material, while the directory
+remains a stable navigation instrument.
+
+Forecloses: treating every piece of sidebar text as one font role or adding a
+separate downloaded weight for the name.
+
 ## 2026-12-04 — Latin material uses Source Sans 3 Regular
 
 Changed: canonical material text and its split projection share a self-hosted,

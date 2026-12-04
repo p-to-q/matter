@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { MATTER_LOCALE } from "../features/matter/config/locales";
+import { materialFilesCopy } from "../features/matter/components/material-files-copy";
 import { settleLassoGeometry } from "./lasso-driver";
 
 const ROOT = '[data-thought-text-id="thought_fixture_root"]';
@@ -107,28 +108,7 @@ test("switching only material to the original stack leaves controls and sidebar 
     ".material-files__context-title span",
     ".material-file__title",
   ];
-  const captureChrome = async () => Promise.all(selectors.map(async (selector) => {
-    const element = page.locator(selector).first();
-    await expect(element).toBeVisible();
-    return {
-      style: await textStyle(page, selector),
-      fonts: await platformFonts(page, selector),
-      pixels: await element.screenshot({ animations: "disabled" }),
-    };
-  }));
-  const expectSameChrome = async (
-    actual: Awaited<ReturnType<typeof captureChrome>>,
-    expected: Awaited<ReturnType<typeof captureChrome>>,
-  ) => {
-    for (let index = 0; index < expected.length; index += 1) {
-      const current = actual[index]!;
-      const original = expected[index]!;
-      const equalPixels = await comparePixels(current.pixels, original.pixels, `chrome-${index}`);
-      expect(current.style).toEqual(original.style);
-      expect(current.fonts).toEqual(original.fonts);
-      expect(equalPixels, `Chrome ${selectors[index]} pixels match the original stack`).toBe(true);
-    }
-  };
+  const captureChrome = () => captureInterfaceTypography(page, selectors);
   const before = await captureChrome();
   for (const receipt of before) expect(materialFonts(receipt.fonts)).toEqual([]);
   const variables = await page.evaluate(() => {
@@ -143,18 +123,105 @@ test("switching only material to the original stack leaves controls and sidebar 
   await settleLassoGeometry(page);
   expect((await textStyle(page, ROOT)).fontFamily).toBe(ORIGINAL_FACE);
   expect(materialFonts(await platformFonts(page, ROOT))).toEqual([]);
-  await expectSameChrome(await captureChrome(), before);
+  await expectSameInterfaceTypography(selectors, await captureChrome(), before);
 
   await page.evaluate(() => document.documentElement.style.removeProperty("--material-face"));
   await settleLassoGeometry(page);
   expect(await textStyle(page, ROOT)).toEqual(material);
-  await expectSameChrome(await captureChrome(), before);
+  await expectSameInterfaceTypography(selectors, await captureChrome(), before);
   expect(await page.evaluate(() => {
     const style = getComputedStyle(document.documentElement);
     return ["--matter-face", "--mono", "--header-face", "--display-face"].map((key) => style.getPropertyValue(key).trim());
   })).toEqual(variables);
   for (const selector of ["html", "body"]) {
     expect((await textStyle(page, selector)).fontFamily).not.toBe(material.fontFamily);
+  }
+});
+
+for (const name of ["English", "Deutsch"] as const) {
+  test(`${name} identity shares the material face while directory editing and settings keep interface fonts`, async ({ page }) => {
+    await page.route("**/api/provider-session", async (route) => {
+      expect(route.request().method()).toBe("GET");
+      await route.fulfill({ json: {
+        protocolVersion: "4", available: true, credentialPresent: false,
+        resetRequired: false, credentialId: null, endpoint: null, expiresAt: null,
+      } });
+    });
+    await page.goto("/matter");
+    await changeLanguage(page, name);
+    await settleLassoGeometry(page);
+    const copy = materialFilesCopy(name === "English" ? MATTER_LOCALE.english : MATTER_LOCALE.german);
+    const identity = ".material-files__profile-name";
+    await expect(page.locator(identity)).toHaveText(copy.identityName);
+    expect(await textStyle(page, identity)).toMatchObject({
+      fontFamily: (await textStyle(page, ROOT)).fontFamily, fontSize: "14px", fontWeight: "400",
+    });
+    expect(materialFonts(await platformFonts(page, identity))).toHaveLength(1);
+    await test.info().attach(`${name}-sidebar-identity`, {
+      body: await page.locator(".material-files").screenshot(), contentType: "image/png",
+    });
+    await expectMaterialFontIsolation(page, [
+      ".material-file__title", ".material-files__context-title span", ".material-files__profile-meta",
+    ]);
+
+    const title = page.locator(".material-files__context-title");
+    await title.click();
+    const canvasName = page.locator(".material-files__context-title-input");
+    await canvasName.fill("Reading Räume — 2026");
+    await expectMaterialFontIsolation(page, [".material-files__context-title-input"]);
+    await canvasName.press("Escape");
+    await expect(canvasName).toHaveCount(0);
+
+    await page.locator(".material-file__open").first().press("F2");
+    const rowName = page.locator(".material-file__rename");
+    await rowName.fill("Reading Räume — 2026");
+    await expectMaterialFontIsolation(page, [".material-file__rename"]);
+    await rowName.press("Escape");
+    await expect(rowName).toHaveCount(0);
+
+    await page.getByRole("button", { name: copy.searchThoughts, exact: true }).click();
+    const search = page.getByRole("searchbox", { name: copy.filterMaterialFiles, exact: true });
+    await search.fill("a");
+    await expectMaterialFontIsolation(page, [".material-files__search input", ".material-file__title"]);
+    await search.press("Escape");
+    await expect(search).toHaveCount(0);
+
+    await page.getByRole("button", { name: copy.archive, exact: true }).click();
+    await expect(page.locator(".material-files__archive")).toBeVisible();
+    await expectMaterialFontIsolation(page, [".material-files__archive-note", ".material-files__archive-actions button"]);
+    await page.locator(".material-files").getByRole("button", { name: copy.close, exact: true }).click();
+
+    await page.locator('[data-chrome-control="settings"]').click();
+    const apiTitle = name === "English" ? "Model API" : "Modell-API";
+    const menu = page.getByRole("menu");
+    await expect(menu).toBeVisible();
+    await expectMaterialFontIsolation(page, ['[role="menu"] [role="menuitem"]']);
+    await menu.getByRole("menuitem", { name: apiTitle, exact: true }).click();
+    const dialog = page.getByRole("dialog", { name: apiTitle, exact: true });
+    await expect(dialog.locator('input[name="endpoint"]')).toBeEnabled();
+    // Material may rewrap behind the translucent dialog. Isolate foreground
+    // glyph paint from that intentionally changing backdrop for pixel parity.
+    await dialog.evaluate((element) => {
+      element.style.background = "var(--chrome-sheet)";
+      element.style.backdropFilter = "none";
+    });
+    await expectMaterialFontIsolation(page, [
+      '[role="dialog"] h2', '[role="dialog"] label',
+      '[role="dialog"] input[name="endpoint"]', '[role="dialog"] input[name="apiKey"]',
+      '[role="dialog"] button[type="submit"]',
+    ]);
+  });
+}
+
+test("CJK identity keeps its original face, size and weight", async ({ page }) => {
+  await page.goto("/matter");
+  for (const language of ["简体中文", "繁體中文", "日本語"] as const) {
+    await page.locator('[data-chrome-control="language"]').click();
+    await page.getByRole("menuitemradio", { name: language, exact: true }).click();
+    await settleLassoGeometry(page);
+    const selector = ".material-files__profile-name";
+    expect(await textStyle(page, selector)).toMatchObject({ fontFamily: ORIGINAL_FACE, fontSize: "13px", fontWeight: "600" });
+    await expectMaterialFontIsolation(page, [selector, ".material-files__profile-meta"]);
   }
 });
 
@@ -368,6 +435,54 @@ async function changeLanguage(page: Page, name: "English" | "Deutsch") {
   await expect(option).toBeVisible();
   await option.click();
   await expect(page.locator("html")).toHaveAttribute("lang", name === "English" ? MATTER_LOCALE.english : MATTER_LOCALE.german);
+}
+
+async function captureInterfaceTypography(page: Page, selectors: readonly string[]) {
+  const receipts = [];
+  // Each screenshot temporarily disables page animations. Keep captures serial
+  // so one capture cannot restore animations while another is still painting.
+  for (const selector of selectors) {
+    const element = page.locator(selector).first();
+    await expect(element).toBeVisible();
+    receipts.push({
+      style: await textStyle(page, selector),
+      bounds: await element.boundingBox(),
+      fonts: await platformFonts(page, selector),
+      pixels: await element.screenshot({ animations: "disabled" }),
+    });
+  }
+  return receipts;
+}
+
+async function expectSameInterfaceTypography(
+  selectors: readonly string[],
+  actual: Awaited<ReturnType<typeof captureInterfaceTypography>>,
+  expected: Awaited<ReturnType<typeof captureInterfaceTypography>>,
+) {
+  for (let index = 0; index < expected.length; index += 1) {
+    const current = actual[index]!;
+    const original = expected[index]!;
+    expect(current.bounds, selectors[index]).toEqual(original.bounds);
+    expect(current.style, selectors[index]).toEqual(original.style);
+    expect(current.fonts, selectors[index]).toEqual(original.fonts);
+    expect(await comparePixels(current.pixels, original.pixels, `chrome-${index}`),
+      `Interface ${selectors[index]} pixels match the original stack`).toBe(true);
+  }
+}
+
+async function expectMaterialFontIsolation(page: Page, selectors: readonly string[]) {
+  await settleLassoGeometry(page);
+  const before = await captureInterfaceTypography(page, selectors);
+  for (const receipt of before) expect(materialFonts(receipt.fonts)).toEqual([]);
+  try {
+    await page.evaluate(() => document.documentElement.style.setProperty("--material-face", "var(--matter-face)"));
+    await settleLassoGeometry(page);
+    await expectSameInterfaceTypography(selectors, await captureInterfaceTypography(page, selectors), before);
+  } finally {
+    await page.evaluate(() => document.documentElement.style.removeProperty("--material-face"));
+  }
+  await settleLassoGeometry(page);
+  await expectSameInterfaceTypography(selectors, await captureInterfaceTypography(page, selectors), before);
 }
 
 async function textStyle(page: Page, selector: string) {

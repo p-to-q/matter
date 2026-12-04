@@ -123,6 +123,47 @@ remains applicable; rerun the focused Node/architecture/artifact checks,
 doctor, docs and lint before pushing.
 
 
+### Sidebar identity and interface font isolation — 2026-12-04
+
+```text
+Outcome:    the English/German local identity reads as a quiet signature; directory and controls keep their existing typography
+Boundary:   the profile-name CSS rule only, plus font-isolation browser proof
+Invariants: Chinese/Japanese identity names, directory labels/editors, status text and settings retain their existing faces
+Proof:      actual sidebar comparison; English/German and CJK identity glyph ownership; transient interface parity with the original material stack
+Non-goals:  another font asset or weight, sidebar redesign, renaming UI tokens, changing material or persistence state
+```
+
+The owner's subsequent review distinguishes the bottom local identity from the
+navigable directory. Compare Source Sans 3 Regular at 14px for the English and
+German identity name with the existing 13px, weight-600 platform face. The
+identity may share the existing material face, but the row labels, canvas title,
+rename/search fields, durability line, menus and settings remain interface text.
+Use inherited BCP 47 `:lang()` matching at that one label; do not make a UI-wide
+language-specific font rule or add locale state. Preserve the existing CJK name
+rule. Extend the original-stack comparison to transient interface states rather
+than adding a second CSS-policy parser.
+
+Acceptance: all eight typography browser journeys pass without retries. The new
+English/German journeys check the actual identity face and preserve exact
+interface font, bounds and pixel parity through canvas renaming, directory
+renaming/search, archive, settings and Model API. The CJK journey covers
+Simplified Chinese, Traditional Chinese and Japanese. Screenshot captures run
+serially because animation suppression is page-wide; the Model API comparison
+uses an opaque test backdrop to exclude intentionally rewrapped material behind
+its translucent surface. No pixel tolerance or production appearance override
+was introduced. Independent source review passes.
+
+Manual desktop English/German comparison and the 375px German drawer confirm
+the quieter identity and a fully visible, untruncated name. Focused ESLint,
+`git diff --check`, doctor, docs, production build/runtime budgets and typecheck
+pass. The build first stopped for the existing Next.js 16.4.3 security upgrade
+reminder; its requested retry completed with the warning still reported. That
+dependency maintenance remains separate from this typography slice. Initial
+runtime stays at 394.0 KiB gzip, emitted fonts at 128,064 bytes, with no new
+font, dependency or state owner. This proof is Chromium/macOS, not a claim of
+cross-browser or production acceptance.
+
+
 ## Branch API — 2026-11-02
 
 ```text
