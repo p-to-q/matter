@@ -291,6 +291,7 @@ describe("provider-session cookie", () => {
     [undefined, "/matter/api"],
     ["", "/api"],
     ["/workspace", "/workspace/api"],
+    ["/matter.v2", "/matter.v2/api"],
     ["client/supplied", "/matter/api"],
     ["/matter; Secure", "/matter/api"],
     ["/matter\nattack", "/matter/api"],

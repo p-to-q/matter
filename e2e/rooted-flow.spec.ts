@@ -460,7 +460,7 @@ async function expectOneLineGuidance(guidance: Locator): Promise<void> {
       whiteSpace: style.whiteSpace,
     };
   });
-  expect(receipt.whiteSpace).toBe("nowrap");
+  expect(receipt.whiteSpace).toBe("normal");
   expect(receipt.lineCount).toBe(1);
   expect(receipt.overflows).toBe(false);
 }

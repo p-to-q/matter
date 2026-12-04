@@ -68,9 +68,9 @@ describe("canvas control interaction styles", () => {
     );
   });
 
-  it("lets a guidance line with a release wrap instead of clipping it", () => {
+  it("lets localized guidance wrap while keeping its release action intact", () => {
     expect(css).toMatch(
-      /\.matter-guidance\[data-guidance-action\] \.matter-guidance__next\s*\{[^}]*white-space:\s*normal;/s,
+      /\.matter-guidance__next\s*\{[^}]*max-width:\s*100%;[^}]*white-space:\s*normal;/s,
     );
     expect(css).toMatch(/\.matter-guidance__action\s*\{[^}]*white-space:\s*nowrap;/s);
   });

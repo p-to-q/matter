@@ -262,8 +262,77 @@ describe("provider-session client", () => {
   it("strictly rejects a status that echoes secret material", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => Response.json({ ...disconnected, apiKey: "leaked" })));
     await expect(readProviderSession(new AbortController().signal)).rejects.toEqual(
-      new ProviderSessionClientError("CONNECTION_FAILED", "The provider response was invalid.", false),
+      new ProviderSessionClientError("CONNECTION_FAILED", "The provider response was invalid.", false, undefined, 200, true),
     );
+  });
+
+  it("classifies a non-JSON gateway timeout without treating the save as successful", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("Gateway timeout", {
+      status: 504,
+      headers: { "content-type": "text/html" },
+    })));
+    await expect(testUserProvider({
+      endpoint: "https://api.example.com/v1",
+      apiKey: "test-fixture-key-not-a-credential-123",
+      signal: new AbortController().signal,
+    })).rejects.toMatchObject({
+      code: "CONNECTION_FAILED",
+      httpStatus: 504,
+      timedOut: false,
+      retryable: true,
+    });
+  });
+
+  it("does not turn a structured provider failure into an uncertain save", async () => {
+    const fetchMock = vi.fn(async () => Response.json({
+      error: { code: "CONNECTION_FAILED", message: "provider rejected the key", retryable: true },
+    }, { status: 502 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(saveUserProvider({
+      endpoint: "https://api.example.com/v1",
+      apiKey: "test-fixture-key-not-a-credential-123",
+      signal: new AbortController().signal,
+    })).rejects.toMatchObject({
+      code: "CONNECTION_FAILED",
+      httpStatus: 502,
+      unknown: false,
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ["non-JSON gateway failure", new Response("Bad gateway", { status: 502 })],
+    ["JSON gateway failure", Response.json({ message: "Bad gateway" }, { status: 502 })],
+    ["invalid success body", Response.json({ ...disconnected, extra: true })],
+    ["error body with success status", Response.json({
+      error: { code: "CONNECTION_FAILED", message: "late gateway failure", retryable: true },
+    })],
+  ])("keeps a %s as an unconfirmed save", async (_label, response) => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(response);
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(saveUserProvider({
+      endpoint: "https://api.example.com/v1",
+      apiKey: "test-fixture-key-not-a-credential-123",
+      signal: new AbortController().signal,
+    })).rejects.toMatchObject({
+      code: "SAVE_UNCONFIRMED",
+      retryable: false,
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps gateway status separate from an actual status-read deadline", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("Gateway timeout", {
+      status: 504,
+      headers: { "content-type": "text/html" },
+    })));
+    await expect(readProviderSession(new AbortController().signal)).rejects.toMatchObject({
+      code: "CONNECTION_FAILED",
+      httpStatus: 504,
+      timedOut: false,
+    });
   });
 
   it("propagates cancellation and bounds response bytes", async () => {
@@ -296,10 +365,9 @@ describe("provider-session client", () => {
       return new Promise<Response>(() => undefined);
     }));
     const pending = start();
-    const rejected = expect(pending).rejects.toMatchObject({
-      code: "CONNECTION_FAILED",
-      retryable: true,
-    });
+    const rejected = expect(pending).rejects.toMatchObject(_method === "POST"
+      ? { code: "SAVE_UNCONFIRMED", retryable: false }
+      : { code: "CONNECTION_FAILED", retryable: true, timedOut: true });
     await vi.advanceTimersByTimeAsync(PROVIDER_SESSION_CLIENT_TIMEOUT_MS);
     await rejected;
     expect(transportSignal?.aborted).toBe(true);
@@ -316,8 +384,8 @@ describe("provider-session client", () => {
       signal: new AbortController().signal,
     });
     const rejected = expect(pending).rejects.toMatchObject({
-      code: "CONNECTION_FAILED",
-      retryable: true,
+      code: "SAVE_UNCONFIRMED",
+      retryable: false,
     });
     await vi.advanceTimersByTimeAsync(PROVIDER_SESSION_CLIENT_TIMEOUT_MS);
     await rejected;

@@ -1,0 +1,3885 @@
+{
+  "schema_version": 1,
+  "asset": "public/matter-material/MatterMaterialLatin-Regular.woff2",
+  "bytes": 22432,
+  "sha256": "cbf593c7ab7de0e32dd0fbef7390333158f288470b5238d2e07d6555343e3e68",
+  "source": {
+    "filename": "SourceSans3VF-Upright.woff2",
+    "bytes": 170188,
+    "sha256": "5f16566f7a40d39b339ad26be151fa5a1ab1f0c2574c7a2e619765584a1acbd8",
+    "version": "3.052",
+    "weight": 400,
+    "upstream_project": "https://github.com/adobe-fonts/source-sans",
+    "license_filename": "SourceSans3-LICENSE.md",
+    "license_sha256": "56af9b9c6715597e458284a474dc118a50a4150e9d547c70f7b4a33c3e6a9328"
+  },
+  "tools": {
+    "python": "3.14.7",
+    "fonttools": "4.61.1",
+    "brotli": "1.2.0",
+    "uharfbuzz": "0.53.0",
+    "harfbuzz": "12.1.0"
+  },
+  "names": {
+    "1": "Matter Material Latin",
+    "2": "Regular",
+    "3": "1.000;Matter;MatterMaterialLatin-Regular",
+    "4": "Matter Material Latin Regular",
+    "5": "Version 1.000; upstream 3.052",
+    "6": "MatterMaterialLatin-Regular",
+    "16": "Matter Material Latin",
+    "17": "Regular"
+  },
+  "unicode_count": 426,
+  "unicode_range": "U+0020-007E, U+00A0-017F, U+0300-030D, U+030F-0313, U+0315, U+0318-0320, U+0323-032A, U+032C, U+032E-0332, U+0334, U+0337-033D, U+0340, U+0342-0345, U+034F, U+0357-0358, U+035C, U+035E-035F, U+0361, U+1E9E, U+2007, U+2009-200B, U+2010-201E, U+2020-2023, U+2026, U+202F-2033, U+2035, U+2039-203A, U+203C-203F, U+2044, U+2047-204A, U+20AC, U+2122",
+  "requested_ranges": {
+    "printable_basic_latin": "U+0020-007E",
+    "printable_latin_1_and_latin_extended_a": "U+00A0-017F",
+    "combining_diacritical_marks": "U+0300-036F",
+    "capital_sharp_s": "U+1E9E",
+    "general_punctuation": "U+2000-206F",
+    "euro": "U+20AC",
+    "trademark": "U+2122"
+  },
+  "unmapped_in_source": [
+    "U+030E",
+    "U+0314",
+    "U+0316-0317",
+    "U+0321-0322",
+    "U+032B",
+    "U+032D",
+    "U+0333",
+    "U+0335-0336",
+    "U+033E-033F",
+    "U+0341",
+    "U+0346-034E",
+    "U+0350-0356",
+    "U+0359-035B",
+    "U+035D",
+    "U+0360",
+    "U+0362-036F",
+    "U+2000-2006",
+    "U+2008",
+    "U+200C-200F",
+    "U+201F",
+    "U+2024-2025",
+    "U+2027-202E",
+    "U+2034",
+    "U+2036-2038",
+    "U+203B",
+    "U+2040-2043",
+    "U+2045-2046",
+    "U+204B-206F"
+  ],
+  "glyph_count": 580,
+  "glyphs": [
+    {
+      "gid": 0,
+      "source_glyph": ".notdef",
+      "unicodes": []
+    },
+    {
+      "gid": 1,
+      "source_glyph": "space",
+      "unicodes": [
+        "U+0020",
+        "U+00A0"
+      ]
+    },
+    {
+      "gid": 2,
+      "source_glyph": "A",
+      "unicodes": [
+        "U+0041"
+      ]
+    },
+    {
+      "gid": 3,
+      "source_glyph": "B",
+      "unicodes": [
+        "U+0042"
+      ]
+    },
+    {
+      "gid": 4,
+      "source_glyph": "C",
+      "unicodes": [
+        "U+0043"
+      ]
+    },
+    {
+      "gid": 5,
+      "source_glyph": "D",
+      "unicodes": [
+        "U+0044"
+      ]
+    },
+    {
+      "gid": 6,
+      "source_glyph": "E",
+      "unicodes": [
+        "U+0045"
+      ]
+    },
+    {
+      "gid": 7,
+      "source_glyph": "F",
+      "unicodes": [
+        "U+0046"
+      ]
+    },
+    {
+      "gid": 8,
+      "source_glyph": "G",
+      "unicodes": [
+        "U+0047"
+      ]
+    },
+    {
+      "gid": 9,
+      "source_glyph": "H",
+      "unicodes": [
+        "U+0048"
+      ]
+    },
+    {
+      "gid": 10,
+      "source_glyph": "I",
+      "unicodes": [
+        "U+0049"
+      ]
+    },
+    {
+      "gid": 11,
+      "source_glyph": "J",
+      "unicodes": [
+        "U+004A"
+      ]
+    },
+    {
+      "gid": 12,
+      "source_glyph": "K",
+      "unicodes": [
+        "U+004B"
+      ]
+    },
+    {
+      "gid": 13,
+      "source_glyph": "L",
+      "unicodes": [
+        "U+004C"
+      ]
+    },
+    {
+      "gid": 14,
+      "source_glyph": "M",
+      "unicodes": [
+        "U+004D"
+      ]
+    },
+    {
+      "gid": 15,
+      "source_glyph": "N",
+      "unicodes": [
+        "U+004E"
+      ]
+    },
+    {
+      "gid": 16,
+      "source_glyph": "O",
+      "unicodes": [
+        "U+004F"
+      ]
+    },
+    {
+      "gid": 17,
+      "source_glyph": "P",
+      "unicodes": [
+        "U+0050"
+      ]
+    },
+    {
+      "gid": 18,
+      "source_glyph": "Q",
+      "unicodes": [
+        "U+0051"
+      ]
+    },
+    {
+      "gid": 19,
+      "source_glyph": "R",
+      "unicodes": [
+        "U+0052"
+      ]
+    },
+    {
+      "gid": 20,
+      "source_glyph": "S",
+      "unicodes": [
+        "U+0053"
+      ]
+    },
+    {
+      "gid": 21,
+      "source_glyph": "T",
+      "unicodes": [
+        "U+0054"
+      ]
+    },
+    {
+      "gid": 22,
+      "source_glyph": "U",
+      "unicodes": [
+        "U+0055"
+      ]
+    },
+    {
+      "gid": 23,
+      "source_glyph": "V",
+      "unicodes": [
+        "U+0056"
+      ]
+    },
+    {
+      "gid": 24,
+      "source_glyph": "W",
+      "unicodes": [
+        "U+0057"
+      ]
+    },
+    {
+      "gid": 25,
+      "source_glyph": "X",
+      "unicodes": [
+        "U+0058"
+      ]
+    },
+    {
+      "gid": 26,
+      "source_glyph": "Y",
+      "unicodes": [
+        "U+0059"
+      ]
+    },
+    {
+      "gid": 27,
+      "source_glyph": "Z",
+      "unicodes": [
+        "U+005A"
+      ]
+    },
+    {
+      "gid": 28,
+      "source_glyph": "a",
+      "unicodes": [
+        "U+0061"
+      ]
+    },
+    {
+      "gid": 29,
+      "source_glyph": "b",
+      "unicodes": [
+        "U+0062"
+      ]
+    },
+    {
+      "gid": 30,
+      "source_glyph": "c",
+      "unicodes": [
+        "U+0063"
+      ]
+    },
+    {
+      "gid": 31,
+      "source_glyph": "d",
+      "unicodes": [
+        "U+0064"
+      ]
+    },
+    {
+      "gid": 32,
+      "source_glyph": "e",
+      "unicodes": [
+        "U+0065"
+      ]
+    },
+    {
+      "gid": 33,
+      "source_glyph": "f",
+      "unicodes": [
+        "U+0066"
+      ]
+    },
+    {
+      "gid": 34,
+      "source_glyph": "g",
+      "unicodes": [
+        "U+0067"
+      ]
+    },
+    {
+      "gid": 35,
+      "source_glyph": "h",
+      "unicodes": [
+        "U+0068"
+      ]
+    },
+    {
+      "gid": 36,
+      "source_glyph": "i",
+      "unicodes": [
+        "U+0069"
+      ]
+    },
+    {
+      "gid": 37,
+      "source_glyph": "j",
+      "unicodes": [
+        "U+006A"
+      ]
+    },
+    {
+      "gid": 38,
+      "source_glyph": "k",
+      "unicodes": [
+        "U+006B"
+      ]
+    },
+    {
+      "gid": 39,
+      "source_glyph": "l",
+      "unicodes": [
+        "U+006C"
+      ]
+    },
+    {
+      "gid": 40,
+      "source_glyph": "m",
+      "unicodes": [
+        "U+006D"
+      ]
+    },
+    {
+      "gid": 41,
+      "source_glyph": "n",
+      "unicodes": [
+        "U+006E"
+      ]
+    },
+    {
+      "gid": 42,
+      "source_glyph": "o",
+      "unicodes": [
+        "U+006F"
+      ]
+    },
+    {
+      "gid": 43,
+      "source_glyph": "p",
+      "unicodes": [
+        "U+0070"
+      ]
+    },
+    {
+      "gid": 44,
+      "source_glyph": "q",
+      "unicodes": [
+        "U+0071"
+      ]
+    },
+    {
+      "gid": 45,
+      "source_glyph": "r",
+      "unicodes": [
+        "U+0072"
+      ]
+    },
+    {
+      "gid": 46,
+      "source_glyph": "s",
+      "unicodes": [
+        "U+0073"
+      ]
+    },
+    {
+      "gid": 47,
+      "source_glyph": "t",
+      "unicodes": [
+        "U+0074"
+      ]
+    },
+    {
+      "gid": 48,
+      "source_glyph": "u",
+      "unicodes": [
+        "U+0075"
+      ]
+    },
+    {
+      "gid": 49,
+      "source_glyph": "v",
+      "unicodes": [
+        "U+0076"
+      ]
+    },
+    {
+      "gid": 50,
+      "source_glyph": "w",
+      "unicodes": [
+        "U+0077"
+      ]
+    },
+    {
+      "gid": 51,
+      "source_glyph": "x",
+      "unicodes": [
+        "U+0078"
+      ]
+    },
+    {
+      "gid": 52,
+      "source_glyph": "y",
+      "unicodes": [
+        "U+0079"
+      ]
+    },
+    {
+      "gid": 53,
+      "source_glyph": "z",
+      "unicodes": [
+        "U+007A"
+      ]
+    },
+    {
+      "gid": 54,
+      "source_glyph": "Agrave",
+      "unicodes": [
+        "U+00C0"
+      ]
+    },
+    {
+      "gid": 55,
+      "source_glyph": "Aacute",
+      "unicodes": [
+        "U+00C1"
+      ]
+    },
+    {
+      "gid": 56,
+      "source_glyph": "Acircumflex",
+      "unicodes": [
+        "U+00C2"
+      ]
+    },
+    {
+      "gid": 57,
+      "source_glyph": "Atilde",
+      "unicodes": [
+        "U+00C3"
+      ]
+    },
+    {
+      "gid": 58,
+      "source_glyph": "Adieresis",
+      "unicodes": [
+        "U+00C4"
+      ]
+    },
+    {
+      "gid": 59,
+      "source_glyph": "Aring",
+      "unicodes": [
+        "U+00C5"
+      ]
+    },
+    {
+      "gid": 60,
+      "source_glyph": "Amacron",
+      "unicodes": [
+        "U+0100"
+      ]
+    },
+    {
+      "gid": 61,
+      "source_glyph": "Abreve",
+      "unicodes": [
+        "U+0102"
+      ]
+    },
+    {
+      "gid": 62,
+      "source_glyph": "Aogonek",
+      "unicodes": [
+        "U+0104"
+      ]
+    },
+    {
+      "gid": 63,
+      "source_glyph": "Aogonek.d",
+      "unicodes": []
+    },
+    {
+      "gid": 64,
+      "source_glyph": "AE",
+      "unicodes": [
+        "U+00C6"
+      ]
+    },
+    {
+      "gid": 65,
+      "source_glyph": "uni023A",
+      "unicodes": []
+    },
+    {
+      "gid": 66,
+      "source_glyph": "Ccedilla",
+      "unicodes": [
+        "U+00C7"
+      ]
+    },
+    {
+      "gid": 67,
+      "source_glyph": "Cacute",
+      "unicodes": [
+        "U+0106"
+      ]
+    },
+    {
+      "gid": 68,
+      "source_glyph": "Ccircumflex",
+      "unicodes": [
+        "U+0108"
+      ]
+    },
+    {
+      "gid": 69,
+      "source_glyph": "Cdotaccent",
+      "unicodes": [
+        "U+010A"
+      ]
+    },
+    {
+      "gid": 70,
+      "source_glyph": "Ccaron",
+      "unicodes": [
+        "U+010C"
+      ]
+    },
+    {
+      "gid": 71,
+      "source_glyph": "uni023B",
+      "unicodes": []
+    },
+    {
+      "gid": 72,
+      "source_glyph": "Dcaron",
+      "unicodes": [
+        "U+010E"
+      ]
+    },
+    {
+      "gid": 73,
+      "source_glyph": "Dcroat",
+      "unicodes": [
+        "U+0110"
+      ]
+    },
+    {
+      "gid": 74,
+      "source_glyph": "Egrave",
+      "unicodes": [
+        "U+00C8"
+      ]
+    },
+    {
+      "gid": 75,
+      "source_glyph": "Eacute",
+      "unicodes": [
+        "U+00C9"
+      ]
+    },
+    {
+      "gid": 76,
+      "source_glyph": "Ecircumflex",
+      "unicodes": [
+        "U+00CA"
+      ]
+    },
+    {
+      "gid": 77,
+      "source_glyph": "Edieresis",
+      "unicodes": [
+        "U+00CB"
+      ]
+    },
+    {
+      "gid": 78,
+      "source_glyph": "Emacron",
+      "unicodes": [
+        "U+0112"
+      ]
+    },
+    {
+      "gid": 79,
+      "source_glyph": "Ebreve",
+      "unicodes": [
+        "U+0114"
+      ]
+    },
+    {
+      "gid": 80,
+      "source_glyph": "Edotaccent",
+      "unicodes": [
+        "U+0116"
+      ]
+    },
+    {
+      "gid": 81,
+      "source_glyph": "Ecaron",
+      "unicodes": [
+        "U+011A"
+      ]
+    },
+    {
+      "gid": 82,
+      "source_glyph": "Eogonek",
+      "unicodes": [
+        "U+0118"
+      ]
+    },
+    {
+      "gid": 83,
+      "source_glyph": "Eogonek.d",
+      "unicodes": []
+    },
+    {
+      "gid": 84,
+      "source_glyph": "Gcircumflex",
+      "unicodes": [
+        "U+011C"
+      ]
+    },
+    {
+      "gid": 85,
+      "source_glyph": "Gbreve",
+      "unicodes": [
+        "U+011E"
+      ]
+    },
+    {
+      "gid": 86,
+      "source_glyph": "Gdotaccent",
+      "unicodes": [
+        "U+0120"
+      ]
+    },
+    {
+      "gid": 87,
+      "source_glyph": "uni0122",
+      "unicodes": [
+        "U+0122"
+      ]
+    },
+    {
+      "gid": 88,
+      "source_glyph": "uni00470303",
+      "unicodes": []
+    },
+    {
+      "gid": 89,
+      "source_glyph": "Hcircumflex",
+      "unicodes": [
+        "U+0124"
+      ]
+    },
+    {
+      "gid": 90,
+      "source_glyph": "Hbar",
+      "unicodes": [
+        "U+0126"
+      ]
+    },
+    {
+      "gid": 91,
+      "source_glyph": "Igrave",
+      "unicodes": [
+        "U+00CC"
+      ]
+    },
+    {
+      "gid": 92,
+      "source_glyph": "Iacute",
+      "unicodes": [
+        "U+00CD"
+      ]
+    },
+    {
+      "gid": 93,
+      "source_glyph": "Icircumflex",
+      "unicodes": [
+        "U+00CE"
+      ]
+    },
+    {
+      "gid": 94,
+      "source_glyph": "Itilde",
+      "unicodes": [
+        "U+0128"
+      ]
+    },
+    {
+      "gid": 95,
+      "source_glyph": "Idieresis",
+      "unicodes": [
+        "U+00CF"
+      ]
+    },
+    {
+      "gid": 96,
+      "source_glyph": "Imacron",
+      "unicodes": [
+        "U+012A"
+      ]
+    },
+    {
+      "gid": 97,
+      "source_glyph": "Ibreve",
+      "unicodes": [
+        "U+012C"
+      ]
+    },
+    {
+      "gid": 98,
+      "source_glyph": "Idotaccent",
+      "unicodes": [
+        "U+0130"
+      ]
+    },
+    {
+      "gid": 99,
+      "source_glyph": "Iogonek",
+      "unicodes": [
+        "U+012E"
+      ]
+    },
+    {
+      "gid": 100,
+      "source_glyph": "IJ",
+      "unicodes": [
+        "U+0132"
+      ]
+    },
+    {
+      "gid": 101,
+      "source_glyph": "Jcircumflex",
+      "unicodes": [
+        "U+0134"
+      ]
+    },
+    {
+      "gid": 102,
+      "source_glyph": "uni004A030C",
+      "unicodes": []
+    },
+    {
+      "gid": 103,
+      "source_glyph": "uni0136",
+      "unicodes": [
+        "U+0136"
+      ]
+    },
+    {
+      "gid": 104,
+      "source_glyph": "Lacute",
+      "unicodes": [
+        "U+0139"
+      ]
+    },
+    {
+      "gid": 105,
+      "source_glyph": "Lcaron",
+      "unicodes": [
+        "U+013D"
+      ]
+    },
+    {
+      "gid": 106,
+      "source_glyph": "uni013B",
+      "unicodes": [
+        "U+013B"
+      ]
+    },
+    {
+      "gid": 107,
+      "source_glyph": "Lslash",
+      "unicodes": [
+        "U+0141"
+      ]
+    },
+    {
+      "gid": 108,
+      "source_glyph": "uni2C62",
+      "unicodes": []
+    },
+    {
+      "gid": 109,
+      "source_glyph": "Ldot",
+      "unicodes": [
+        "U+013F"
+      ]
+    },
+    {
+      "gid": 110,
+      "source_glyph": "Nacute",
+      "unicodes": [
+        "U+0143"
+      ]
+    },
+    {
+      "gid": 111,
+      "source_glyph": "Ncaron",
+      "unicodes": [
+        "U+0147"
+      ]
+    },
+    {
+      "gid": 112,
+      "source_glyph": "Ntilde",
+      "unicodes": [
+        "U+00D1"
+      ]
+    },
+    {
+      "gid": 113,
+      "source_glyph": "uni0145",
+      "unicodes": [
+        "U+0145"
+      ]
+    },
+    {
+      "gid": 114,
+      "source_glyph": "Eng",
+      "unicodes": [
+        "U+014A"
+      ]
+    },
+    {
+      "gid": 115,
+      "source_glyph": "Ograve",
+      "unicodes": [
+        "U+00D2"
+      ]
+    },
+    {
+      "gid": 116,
+      "source_glyph": "Oacute",
+      "unicodes": [
+        "U+00D3"
+      ]
+    },
+    {
+      "gid": 117,
+      "source_glyph": "Ocircumflex",
+      "unicodes": [
+        "U+00D4"
+      ]
+    },
+    {
+      "gid": 118,
+      "source_glyph": "Otilde",
+      "unicodes": [
+        "U+00D5"
+      ]
+    },
+    {
+      "gid": 119,
+      "source_glyph": "Odieresis",
+      "unicodes": [
+        "U+00D6"
+      ]
+    },
+    {
+      "gid": 120,
+      "source_glyph": "Omacron",
+      "unicodes": [
+        "U+014C"
+      ]
+    },
+    {
+      "gid": 121,
+      "source_glyph": "Obreve",
+      "unicodes": [
+        "U+014E"
+      ]
+    },
+    {
+      "gid": 122,
+      "source_glyph": "Ohungarumlaut",
+      "unicodes": [
+        "U+0150"
+      ]
+    },
+    {
+      "gid": 123,
+      "source_glyph": "uni01EA",
+      "unicodes": []
+    },
+    {
+      "gid": 124,
+      "source_glyph": "Oslash",
+      "unicodes": [
+        "U+00D8"
+      ]
+    },
+    {
+      "gid": 125,
+      "source_glyph": "OE",
+      "unicodes": [
+        "U+0152"
+      ]
+    },
+    {
+      "gid": 126,
+      "source_glyph": "Racute",
+      "unicodes": [
+        "U+0154"
+      ]
+    },
+    {
+      "gid": 127,
+      "source_glyph": "Rcaron",
+      "unicodes": [
+        "U+0158"
+      ]
+    },
+    {
+      "gid": 128,
+      "source_glyph": "uni0156",
+      "unicodes": [
+        "U+0156"
+      ]
+    },
+    {
+      "gid": 129,
+      "source_glyph": "Sacute",
+      "unicodes": [
+        "U+015A"
+      ]
+    },
+    {
+      "gid": 130,
+      "source_glyph": "Scircumflex",
+      "unicodes": [
+        "U+015C"
+      ]
+    },
+    {
+      "gid": 131,
+      "source_glyph": "Scaron",
+      "unicodes": [
+        "U+0160"
+      ]
+    },
+    {
+      "gid": 132,
+      "source_glyph": "uni015E",
+      "unicodes": [
+        "U+015E"
+      ]
+    },
+    {
+      "gid": 133,
+      "source_glyph": "uni1E9E",
+      "unicodes": [
+        "U+1E9E"
+      ]
+    },
+    {
+      "gid": 134,
+      "source_glyph": "Tcaron",
+      "unicodes": [
+        "U+0164"
+      ]
+    },
+    {
+      "gid": 135,
+      "source_glyph": "uni0162",
+      "unicodes": [
+        "U+0162"
+      ]
+    },
+    {
+      "gid": 136,
+      "source_glyph": "Tbar",
+      "unicodes": [
+        "U+0166"
+      ]
+    },
+    {
+      "gid": 137,
+      "source_glyph": "uni023E",
+      "unicodes": []
+    },
+    {
+      "gid": 138,
+      "source_glyph": "Ugrave",
+      "unicodes": [
+        "U+00D9"
+      ]
+    },
+    {
+      "gid": 139,
+      "source_glyph": "Uacute",
+      "unicodes": [
+        "U+00DA"
+      ]
+    },
+    {
+      "gid": 140,
+      "source_glyph": "Ucircumflex",
+      "unicodes": [
+        "U+00DB"
+      ]
+    },
+    {
+      "gid": 141,
+      "source_glyph": "Utilde",
+      "unicodes": [
+        "U+0168"
+      ]
+    },
+    {
+      "gid": 142,
+      "source_glyph": "Udieresis",
+      "unicodes": [
+        "U+00DC"
+      ]
+    },
+    {
+      "gid": 143,
+      "source_glyph": "Umacron",
+      "unicodes": [
+        "U+016A"
+      ]
+    },
+    {
+      "gid": 144,
+      "source_glyph": "Ubreve",
+      "unicodes": [
+        "U+016C"
+      ]
+    },
+    {
+      "gid": 145,
+      "source_glyph": "Uring",
+      "unicodes": [
+        "U+016E"
+      ]
+    },
+    {
+      "gid": 146,
+      "source_glyph": "Uhungarumlaut",
+      "unicodes": [
+        "U+0170"
+      ]
+    },
+    {
+      "gid": 147,
+      "source_glyph": "Uogonek",
+      "unicodes": [
+        "U+0172"
+      ]
+    },
+    {
+      "gid": 148,
+      "source_glyph": "Wcircumflex",
+      "unicodes": [
+        "U+0174"
+      ]
+    },
+    {
+      "gid": 149,
+      "source_glyph": "Yacute",
+      "unicodes": [
+        "U+00DD"
+      ]
+    },
+    {
+      "gid": 150,
+      "source_glyph": "Ycircumflex",
+      "unicodes": [
+        "U+0176"
+      ]
+    },
+    {
+      "gid": 151,
+      "source_glyph": "Ydieresis",
+      "unicodes": [
+        "U+0178"
+      ]
+    },
+    {
+      "gid": 152,
+      "source_glyph": "Zacute",
+      "unicodes": [
+        "U+0179"
+      ]
+    },
+    {
+      "gid": 153,
+      "source_glyph": "Zdotaccent",
+      "unicodes": [
+        "U+017B"
+      ]
+    },
+    {
+      "gid": 154,
+      "source_glyph": "Zcaron",
+      "unicodes": [
+        "U+017D"
+      ]
+    },
+    {
+      "gid": 155,
+      "source_glyph": "Eth",
+      "unicodes": [
+        "U+00D0"
+      ]
+    },
+    {
+      "gid": 156,
+      "source_glyph": "Thorn",
+      "unicodes": [
+        "U+00DE"
+      ]
+    },
+    {
+      "gid": 157,
+      "source_glyph": "uni004C00B7004C",
+      "unicodes": []
+    },
+    {
+      "gid": 158,
+      "source_glyph": "uni01320301",
+      "unicodes": []
+    },
+    {
+      "gid": 159,
+      "source_glyph": "uni01040301",
+      "unicodes": []
+    },
+    {
+      "gid": 160,
+      "source_glyph": "uni01180301",
+      "unicodes": []
+    },
+    {
+      "gid": 161,
+      "source_glyph": "uni012E0301",
+      "unicodes": []
+    },
+    {
+      "gid": 162,
+      "source_glyph": "uni01EA0301",
+      "unicodes": []
+    },
+    {
+      "gid": 163,
+      "source_glyph": "uni01720301",
+      "unicodes": []
+    },
+    {
+      "gid": 164,
+      "source_glyph": "agrave",
+      "unicodes": [
+        "U+00E0"
+      ]
+    },
+    {
+      "gid": 165,
+      "source_glyph": "aacute",
+      "unicodes": [
+        "U+00E1"
+      ]
+    },
+    {
+      "gid": 166,
+      "source_glyph": "acircumflex",
+      "unicodes": [
+        "U+00E2"
+      ]
+    },
+    {
+      "gid": 167,
+      "source_glyph": "atilde",
+      "unicodes": [
+        "U+00E3"
+      ]
+    },
+    {
+      "gid": 168,
+      "source_glyph": "adieresis",
+      "unicodes": [
+        "U+00E4"
+      ]
+    },
+    {
+      "gid": 169,
+      "source_glyph": "aring",
+      "unicodes": [
+        "U+00E5"
+      ]
+    },
+    {
+      "gid": 170,
+      "source_glyph": "amacron",
+      "unicodes": [
+        "U+0101"
+      ]
+    },
+    {
+      "gid": 171,
+      "source_glyph": "abreve",
+      "unicodes": [
+        "U+0103"
+      ]
+    },
+    {
+      "gid": 172,
+      "source_glyph": "aogonek",
+      "unicodes": [
+        "U+0105"
+      ]
+    },
+    {
+      "gid": 173,
+      "source_glyph": "aogonek.d",
+      "unicodes": []
+    },
+    {
+      "gid": 174,
+      "source_glyph": "ae",
+      "unicodes": [
+        "U+00E6"
+      ]
+    },
+    {
+      "gid": 175,
+      "source_glyph": "uni2C65",
+      "unicodes": []
+    },
+    {
+      "gid": 176,
+      "source_glyph": "ccedilla",
+      "unicodes": [
+        "U+00E7"
+      ]
+    },
+    {
+      "gid": 177,
+      "source_glyph": "cacute",
+      "unicodes": [
+        "U+0107"
+      ]
+    },
+    {
+      "gid": 178,
+      "source_glyph": "ccircumflex",
+      "unicodes": [
+        "U+0109"
+      ]
+    },
+    {
+      "gid": 179,
+      "source_glyph": "cdotaccent",
+      "unicodes": [
+        "U+010B"
+      ]
+    },
+    {
+      "gid": 180,
+      "source_glyph": "ccaron",
+      "unicodes": [
+        "U+010D"
+      ]
+    },
+    {
+      "gid": 181,
+      "source_glyph": "uni023C",
+      "unicodes": []
+    },
+    {
+      "gid": 182,
+      "source_glyph": "dcaron",
+      "unicodes": [
+        "U+010F"
+      ]
+    },
+    {
+      "gid": 183,
+      "source_glyph": "dcroat",
+      "unicodes": [
+        "U+0111"
+      ]
+    },
+    {
+      "gid": 184,
+      "source_glyph": "egrave",
+      "unicodes": [
+        "U+00E8"
+      ]
+    },
+    {
+      "gid": 185,
+      "source_glyph": "eacute",
+      "unicodes": [
+        "U+00E9"
+      ]
+    },
+    {
+      "gid": 186,
+      "source_glyph": "ecircumflex",
+      "unicodes": [
+        "U+00EA"
+      ]
+    },
+    {
+      "gid": 187,
+      "source_glyph": "edieresis",
+      "unicodes": [
+        "U+00EB"
+      ]
+    },
+    {
+      "gid": 188,
+      "source_glyph": "emacron",
+      "unicodes": [
+        "U+0113"
+      ]
+    },
+    {
+      "gid": 189,
+      "source_glyph": "ebreve",
+      "unicodes": [
+        "U+0115"
+      ]
+    },
+    {
+      "gid": 190,
+      "source_glyph": "edotaccent",
+      "unicodes": [
+        "U+0117"
+      ]
+    },
+    {
+      "gid": 191,
+      "source_glyph": "ecaron",
+      "unicodes": [
+        "U+011B"
+      ]
+    },
+    {
+      "gid": 192,
+      "source_glyph": "eogonek",
+      "unicodes": [
+        "U+0119"
+      ]
+    },
+    {
+      "gid": 193,
+      "source_glyph": "eogonek.d",
+      "unicodes": []
+    },
+    {
+      "gid": 194,
+      "source_glyph": "gcircumflex",
+      "unicodes": [
+        "U+011D"
+      ]
+    },
+    {
+      "gid": 195,
+      "source_glyph": "gbreve",
+      "unicodes": [
+        "U+011F"
+      ]
+    },
+    {
+      "gid": 196,
+      "source_glyph": "gdotaccent",
+      "unicodes": [
+        "U+0121"
+      ]
+    },
+    {
+      "gid": 197,
+      "source_glyph": "uni0123",
+      "unicodes": [
+        "U+0123"
+      ]
+    },
+    {
+      "gid": 198,
+      "source_glyph": "uni00670303",
+      "unicodes": []
+    },
+    {
+      "gid": 199,
+      "source_glyph": "hcircumflex",
+      "unicodes": [
+        "U+0125"
+      ]
+    },
+    {
+      "gid": 200,
+      "source_glyph": "hbar",
+      "unicodes": [
+        "U+0127"
+      ]
+    },
+    {
+      "gid": 201,
+      "source_glyph": "igrave",
+      "unicodes": [
+        "U+00EC"
+      ]
+    },
+    {
+      "gid": 202,
+      "source_glyph": "iacute",
+      "unicodes": [
+        "U+00ED"
+      ]
+    },
+    {
+      "gid": 203,
+      "source_glyph": "icircumflex",
+      "unicodes": [
+        "U+00EE"
+      ]
+    },
+    {
+      "gid": 204,
+      "source_glyph": "itilde",
+      "unicodes": [
+        "U+0129"
+      ]
+    },
+    {
+      "gid": 205,
+      "source_glyph": "idieresis",
+      "unicodes": [
+        "U+00EF"
+      ]
+    },
+    {
+      "gid": 206,
+      "source_glyph": "imacron",
+      "unicodes": [
+        "U+012B"
+      ]
+    },
+    {
+      "gid": 207,
+      "source_glyph": "ibreve",
+      "unicodes": [
+        "U+012D"
+      ]
+    },
+    {
+      "gid": 208,
+      "source_glyph": "iogonek",
+      "unicodes": [
+        "U+012F"
+      ]
+    },
+    {
+      "gid": 209,
+      "source_glyph": "dotlessi",
+      "unicodes": [
+        "U+0131"
+      ]
+    },
+    {
+      "gid": 210,
+      "source_glyph": "ij",
+      "unicodes": [
+        "U+0133"
+      ]
+    },
+    {
+      "gid": 211,
+      "source_glyph": "jcircumflex",
+      "unicodes": [
+        "U+0135"
+      ]
+    },
+    {
+      "gid": 212,
+      "source_glyph": "uni0237",
+      "unicodes": []
+    },
+    {
+      "gid": 213,
+      "source_glyph": "uni0137",
+      "unicodes": [
+        "U+0137"
+      ]
+    },
+    {
+      "gid": 214,
+      "source_glyph": "kgreenlandic",
+      "unicodes": [
+        "U+0138"
+      ]
+    },
+    {
+      "gid": 215,
+      "source_glyph": "lacute",
+      "unicodes": [
+        "U+013A"
+      ]
+    },
+    {
+      "gid": 216,
+      "source_glyph": "lcaron",
+      "unicodes": [
+        "U+013E"
+      ]
+    },
+    {
+      "gid": 217,
+      "source_glyph": "uni013C",
+      "unicodes": [
+        "U+013C"
+      ]
+    },
+    {
+      "gid": 218,
+      "source_glyph": "lslash",
+      "unicodes": [
+        "U+0142"
+      ]
+    },
+    {
+      "gid": 219,
+      "source_glyph": "uni026B",
+      "unicodes": []
+    },
+    {
+      "gid": 220,
+      "source_glyph": "ldot",
+      "unicodes": [
+        "U+0140"
+      ]
+    },
+    {
+      "gid": 221,
+      "source_glyph": "nacute",
+      "unicodes": [
+        "U+0144"
+      ]
+    },
+    {
+      "gid": 222,
+      "source_glyph": "ncaron",
+      "unicodes": [
+        "U+0148"
+      ]
+    },
+    {
+      "gid": 223,
+      "source_glyph": "ntilde",
+      "unicodes": [
+        "U+00F1"
+      ]
+    },
+    {
+      "gid": 224,
+      "source_glyph": "uni0146",
+      "unicodes": [
+        "U+0146"
+      ]
+    },
+    {
+      "gid": 225,
+      "source_glyph": "napostrophe",
+      "unicodes": [
+        "U+0149"
+      ]
+    },
+    {
+      "gid": 226,
+      "source_glyph": "eng",
+      "unicodes": [
+        "U+014B"
+      ]
+    },
+    {
+      "gid": 227,
+      "source_glyph": "ograve",
+      "unicodes": [
+        "U+00F2"
+      ]
+    },
+    {
+      "gid": 228,
+      "source_glyph": "oacute",
+      "unicodes": [
+        "U+00F3"
+      ]
+    },
+    {
+      "gid": 229,
+      "source_glyph": "ocircumflex",
+      "unicodes": [
+        "U+00F4"
+      ]
+    },
+    {
+      "gid": 230,
+      "source_glyph": "otilde",
+      "unicodes": [
+        "U+00F5"
+      ]
+    },
+    {
+      "gid": 231,
+      "source_glyph": "odieresis",
+      "unicodes": [
+        "U+00F6"
+      ]
+    },
+    {
+      "gid": 232,
+      "source_glyph": "omacron",
+      "unicodes": [
+        "U+014D"
+      ]
+    },
+    {
+      "gid": 233,
+      "source_glyph": "obreve",
+      "unicodes": [
+        "U+014F"
+      ]
+    },
+    {
+      "gid": 234,
+      "source_glyph": "ohungarumlaut",
+      "unicodes": [
+        "U+0151"
+      ]
+    },
+    {
+      "gid": 235,
+      "source_glyph": "uni01EB",
+      "unicodes": []
+    },
+    {
+      "gid": 236,
+      "source_glyph": "oslash",
+      "unicodes": [
+        "U+00F8"
+      ]
+    },
+    {
+      "gid": 237,
+      "source_glyph": "oe",
+      "unicodes": [
+        "U+0153"
+      ]
+    },
+    {
+      "gid": 238,
+      "source_glyph": "racute",
+      "unicodes": [
+        "U+0155"
+      ]
+    },
+    {
+      "gid": 239,
+      "source_glyph": "rcaron",
+      "unicodes": [
+        "U+0159"
+      ]
+    },
+    {
+      "gid": 240,
+      "source_glyph": "uni0157",
+      "unicodes": [
+        "U+0157"
+      ]
+    },
+    {
+      "gid": 241,
+      "source_glyph": "sacute",
+      "unicodes": [
+        "U+015B"
+      ]
+    },
+    {
+      "gid": 242,
+      "source_glyph": "scircumflex",
+      "unicodes": [
+        "U+015D"
+      ]
+    },
+    {
+      "gid": 243,
+      "source_glyph": "scaron",
+      "unicodes": [
+        "U+0161"
+      ]
+    },
+    {
+      "gid": 244,
+      "source_glyph": "uni015F",
+      "unicodes": [
+        "U+015F"
+      ]
+    },
+    {
+      "gid": 245,
+      "source_glyph": "germandbls",
+      "unicodes": [
+        "U+00DF"
+      ]
+    },
+    {
+      "gid": 246,
+      "source_glyph": "longs",
+      "unicodes": [
+        "U+017F"
+      ]
+    },
+    {
+      "gid": 247,
+      "source_glyph": "tcaron",
+      "unicodes": [
+        "U+0165"
+      ]
+    },
+    {
+      "gid": 248,
+      "source_glyph": "uni0163",
+      "unicodes": [
+        "U+0163"
+      ]
+    },
+    {
+      "gid": 249,
+      "source_glyph": "tbar",
+      "unicodes": [
+        "U+0167"
+      ]
+    },
+    {
+      "gid": 250,
+      "source_glyph": "uni2C66",
+      "unicodes": []
+    },
+    {
+      "gid": 251,
+      "source_glyph": "ugrave",
+      "unicodes": [
+        "U+00F9"
+      ]
+    },
+    {
+      "gid": 252,
+      "source_glyph": "uacute",
+      "unicodes": [
+        "U+00FA"
+      ]
+    },
+    {
+      "gid": 253,
+      "source_glyph": "ucircumflex",
+      "unicodes": [
+        "U+00FB"
+      ]
+    },
+    {
+      "gid": 254,
+      "source_glyph": "utilde",
+      "unicodes": [
+        "U+0169"
+      ]
+    },
+    {
+      "gid": 255,
+      "source_glyph": "udieresis",
+      "unicodes": [
+        "U+00FC"
+      ]
+    },
+    {
+      "gid": 256,
+      "source_glyph": "umacron",
+      "unicodes": [
+        "U+016B"
+      ]
+    },
+    {
+      "gid": 257,
+      "source_glyph": "ubreve",
+      "unicodes": [
+        "U+016D"
+      ]
+    },
+    {
+      "gid": 258,
+      "source_glyph": "uring",
+      "unicodes": [
+        "U+016F"
+      ]
+    },
+    {
+      "gid": 259,
+      "source_glyph": "uhungarumlaut",
+      "unicodes": [
+        "U+0171"
+      ]
+    },
+    {
+      "gid": 260,
+      "source_glyph": "uogonek",
+      "unicodes": [
+        "U+0173"
+      ]
+    },
+    {
+      "gid": 261,
+      "source_glyph": "uogonek.d",
+      "unicodes": []
+    },
+    {
+      "gid": 262,
+      "source_glyph": "wcircumflex",
+      "unicodes": [
+        "U+0175"
+      ]
+    },
+    {
+      "gid": 263,
+      "source_glyph": "yacute",
+      "unicodes": [
+        "U+00FD"
+      ]
+    },
+    {
+      "gid": 264,
+      "source_glyph": "ycircumflex",
+      "unicodes": [
+        "U+0177"
+      ]
+    },
+    {
+      "gid": 265,
+      "source_glyph": "ydieresis",
+      "unicodes": [
+        "U+00FF"
+      ]
+    },
+    {
+      "gid": 266,
+      "source_glyph": "zacute",
+      "unicodes": [
+        "U+017A"
+      ]
+    },
+    {
+      "gid": 267,
+      "source_glyph": "zdotaccent",
+      "unicodes": [
+        "U+017C"
+      ]
+    },
+    {
+      "gid": 268,
+      "source_glyph": "zcaron",
+      "unicodes": [
+        "U+017E"
+      ]
+    },
+    {
+      "gid": 269,
+      "source_glyph": "eth",
+      "unicodes": [
+        "U+00F0"
+      ]
+    },
+    {
+      "gid": 270,
+      "source_glyph": "thorn",
+      "unicodes": [
+        "U+00FE"
+      ]
+    },
+    {
+      "gid": 271,
+      "source_glyph": "uni006C00B7006C",
+      "unicodes": []
+    },
+    {
+      "gid": 272,
+      "source_glyph": "uni01330301",
+      "unicodes": []
+    },
+    {
+      "gid": 273,
+      "source_glyph": "uni01050301",
+      "unicodes": []
+    },
+    {
+      "gid": 274,
+      "source_glyph": "uni01190301",
+      "unicodes": []
+    },
+    {
+      "gid": 275,
+      "source_glyph": "uni012F0301",
+      "unicodes": []
+    },
+    {
+      "gid": 276,
+      "source_glyph": "uni01EB0301",
+      "unicodes": []
+    },
+    {
+      "gid": 277,
+      "source_glyph": "uni01730301",
+      "unicodes": []
+    },
+    {
+      "gid": 278,
+      "source_glyph": "uni1D6F",
+      "unicodes": []
+    },
+    {
+      "gid": 279,
+      "source_glyph": "uni1D70",
+      "unicodes": []
+    },
+    {
+      "gid": 280,
+      "source_glyph": "ampersand",
+      "unicodes": [
+        "U+0026"
+      ]
+    },
+    {
+      "gid": 281,
+      "source_glyph": "uni204A",
+      "unicodes": [
+        "U+204A"
+      ]
+    },
+    {
+      "gid": 282,
+      "source_glyph": "f_f",
+      "unicodes": []
+    },
+    {
+      "gid": 283,
+      "source_glyph": "f_t",
+      "unicodes": []
+    },
+    {
+      "gid": 284,
+      "source_glyph": "f_f_t",
+      "unicodes": []
+    },
+    {
+      "gid": 285,
+      "source_glyph": "Eng.a",
+      "unicodes": []
+    },
+    {
+      "gid": 286,
+      "source_glyph": "uni01310328",
+      "unicodes": []
+    },
+    {
+      "gid": 287,
+      "source_glyph": "mu",
+      "unicodes": [
+        "U+00B5"
+      ]
+    },
+    {
+      "gid": 288,
+      "source_glyph": "zero",
+      "unicodes": [
+        "U+0030"
+      ]
+    },
+    {
+      "gid": 289,
+      "source_glyph": "one",
+      "unicodes": [
+        "U+0031"
+      ]
+    },
+    {
+      "gid": 290,
+      "source_glyph": "two",
+      "unicodes": [
+        "U+0032"
+      ]
+    },
+    {
+      "gid": 291,
+      "source_glyph": "three",
+      "unicodes": [
+        "U+0033"
+      ]
+    },
+    {
+      "gid": 292,
+      "source_glyph": "four",
+      "unicodes": [
+        "U+0034"
+      ]
+    },
+    {
+      "gid": 293,
+      "source_glyph": "five",
+      "unicodes": [
+        "U+0035"
+      ]
+    },
+    {
+      "gid": 294,
+      "source_glyph": "six",
+      "unicodes": [
+        "U+0036"
+      ]
+    },
+    {
+      "gid": 295,
+      "source_glyph": "seven",
+      "unicodes": [
+        "U+0037"
+      ]
+    },
+    {
+      "gid": 296,
+      "source_glyph": "eight",
+      "unicodes": [
+        "U+0038"
+      ]
+    },
+    {
+      "gid": 297,
+      "source_glyph": "nine",
+      "unicodes": [
+        "U+0039"
+      ]
+    },
+    {
+      "gid": 298,
+      "source_glyph": "period",
+      "unicodes": [
+        "U+002E"
+      ]
+    },
+    {
+      "gid": 299,
+      "source_glyph": "comma",
+      "unicodes": [
+        "U+002C"
+      ]
+    },
+    {
+      "gid": 300,
+      "source_glyph": "colon",
+      "unicodes": [
+        "U+003A"
+      ]
+    },
+    {
+      "gid": 301,
+      "source_glyph": "semicolon",
+      "unicodes": [
+        "U+003B"
+      ]
+    },
+    {
+      "gid": 302,
+      "source_glyph": "ellipsis",
+      "unicodes": [
+        "U+2026"
+      ]
+    },
+    {
+      "gid": 303,
+      "source_glyph": "exclam",
+      "unicodes": [
+        "U+0021"
+      ]
+    },
+    {
+      "gid": 304,
+      "source_glyph": "exclamdown",
+      "unicodes": [
+        "U+00A1"
+      ]
+    },
+    {
+      "gid": 305,
+      "source_glyph": "question",
+      "unicodes": [
+        "U+003F"
+      ]
+    },
+    {
+      "gid": 306,
+      "source_glyph": "questiondown",
+      "unicodes": [
+        "U+00BF"
+      ]
+    },
+    {
+      "gid": 307,
+      "source_glyph": "quotesingle",
+      "unicodes": [
+        "U+0027"
+      ]
+    },
+    {
+      "gid": 308,
+      "source_glyph": "quotedbl",
+      "unicodes": [
+        "U+0022"
+      ]
+    },
+    {
+      "gid": 309,
+      "source_glyph": "quoteleft",
+      "unicodes": [
+        "U+2018"
+      ]
+    },
+    {
+      "gid": 310,
+      "source_glyph": "quoteright",
+      "unicodes": [
+        "U+2019"
+      ]
+    },
+    {
+      "gid": 311,
+      "source_glyph": "quotedblleft",
+      "unicodes": [
+        "U+201C"
+      ]
+    },
+    {
+      "gid": 312,
+      "source_glyph": "quotedblright",
+      "unicodes": [
+        "U+201D"
+      ]
+    },
+    {
+      "gid": 313,
+      "source_glyph": "quotesinglbase",
+      "unicodes": [
+        "U+201A"
+      ]
+    },
+    {
+      "gid": 314,
+      "source_glyph": "quotedblbase",
+      "unicodes": [
+        "U+201E"
+      ]
+    },
+    {
+      "gid": 315,
+      "source_glyph": "quotereversed",
+      "unicodes": [
+        "U+201B"
+      ]
+    },
+    {
+      "gid": 316,
+      "source_glyph": "guilsinglleft",
+      "unicodes": [
+        "U+2039"
+      ]
+    },
+    {
+      "gid": 317,
+      "source_glyph": "guilsinglright",
+      "unicodes": [
+        "U+203A"
+      ]
+    },
+    {
+      "gid": 318,
+      "source_glyph": "guillemotleft",
+      "unicodes": [
+        "U+00AB"
+      ]
+    },
+    {
+      "gid": 319,
+      "source_glyph": "guillemotright",
+      "unicodes": [
+        "U+00BB"
+      ]
+    },
+    {
+      "gid": 320,
+      "source_glyph": "hyphen",
+      "unicodes": [
+        "U+002D",
+        "U+00AD",
+        "U+2010",
+        "U+2011"
+      ]
+    },
+    {
+      "gid": 321,
+      "source_glyph": "endash",
+      "unicodes": [
+        "U+2013"
+      ]
+    },
+    {
+      "gid": 322,
+      "source_glyph": "emdash",
+      "unicodes": [
+        "U+2014"
+      ]
+    },
+    {
+      "gid": 323,
+      "source_glyph": "figuredash",
+      "unicodes": [
+        "U+2012"
+      ]
+    },
+    {
+      "gid": 324,
+      "source_glyph": "uni2015",
+      "unicodes": [
+        "U+2015"
+      ]
+    },
+    {
+      "gid": 325,
+      "source_glyph": "periodcentered",
+      "unicodes": [
+        "U+00B7"
+      ]
+    },
+    {
+      "gid": 326,
+      "source_glyph": "bullet",
+      "unicodes": [
+        "U+2022"
+      ]
+    },
+    {
+      "gid": 327,
+      "source_glyph": "uni2023",
+      "unicodes": [
+        "U+2023"
+      ]
+    },
+    {
+      "gid": 328,
+      "source_glyph": "uni25B8",
+      "unicodes": []
+    },
+    {
+      "gid": 329,
+      "source_glyph": "underscore",
+      "unicodes": [
+        "U+005F"
+      ]
+    },
+    {
+      "gid": 330,
+      "source_glyph": "underscoredbl",
+      "unicodes": [
+        "U+2017"
+      ]
+    },
+    {
+      "gid": 331,
+      "source_glyph": "uni203E",
+      "unicodes": [
+        "U+203E"
+      ]
+    },
+    {
+      "gid": 332,
+      "source_glyph": "uni203F",
+      "unicodes": [
+        "U+203F"
+      ]
+    },
+    {
+      "gid": 333,
+      "source_glyph": "parenleft",
+      "unicodes": [
+        "U+0028"
+      ]
+    },
+    {
+      "gid": 334,
+      "source_glyph": "parenright",
+      "unicodes": [
+        "U+0029"
+      ]
+    },
+    {
+      "gid": 335,
+      "source_glyph": "bracketleft",
+      "unicodes": [
+        "U+005B"
+      ]
+    },
+    {
+      "gid": 336,
+      "source_glyph": "bracketright",
+      "unicodes": [
+        "U+005D"
+      ]
+    },
+    {
+      "gid": 337,
+      "source_glyph": "braceleft",
+      "unicodes": [
+        "U+007B"
+      ]
+    },
+    {
+      "gid": 338,
+      "source_glyph": "braceright",
+      "unicodes": [
+        "U+007D"
+      ]
+    },
+    {
+      "gid": 339,
+      "source_glyph": "slash",
+      "unicodes": [
+        "U+002F"
+      ]
+    },
+    {
+      "gid": 340,
+      "source_glyph": "bar",
+      "unicodes": [
+        "U+007C"
+      ]
+    },
+    {
+      "gid": 341,
+      "source_glyph": "backslash",
+      "unicodes": [
+        "U+005C"
+      ]
+    },
+    {
+      "gid": 342,
+      "source_glyph": "brokenbar",
+      "unicodes": [
+        "U+00A6"
+      ]
+    },
+    {
+      "gid": 343,
+      "source_glyph": "asterisk",
+      "unicodes": [
+        "U+002A"
+      ]
+    },
+    {
+      "gid": 344,
+      "source_glyph": "dagger",
+      "unicodes": [
+        "U+2020"
+      ]
+    },
+    {
+      "gid": 345,
+      "source_glyph": "daggerdbl",
+      "unicodes": [
+        "U+2021"
+      ]
+    },
+    {
+      "gid": 346,
+      "source_glyph": "section",
+      "unicodes": [
+        "U+00A7"
+      ]
+    },
+    {
+      "gid": 347,
+      "source_glyph": "paragraph",
+      "unicodes": [
+        "U+00B6"
+      ]
+    },
+    {
+      "gid": 348,
+      "source_glyph": "uni2016",
+      "unicodes": [
+        "U+2016"
+      ]
+    },
+    {
+      "gid": 349,
+      "source_glyph": "exclamdbl",
+      "unicodes": [
+        "U+203C"
+      ]
+    },
+    {
+      "gid": 350,
+      "source_glyph": "uni2047",
+      "unicodes": [
+        "U+2047"
+      ]
+    },
+    {
+      "gid": 351,
+      "source_glyph": "uni2049",
+      "unicodes": [
+        "U+2049"
+      ]
+    },
+    {
+      "gid": 352,
+      "source_glyph": "uni2048",
+      "unicodes": [
+        "U+2048"
+      ]
+    },
+    {
+      "gid": 353,
+      "source_glyph": "uni203D",
+      "unicodes": [
+        "U+203D"
+      ]
+    },
+    {
+      "gid": 354,
+      "source_glyph": "copyright",
+      "unicodes": [
+        "U+00A9"
+      ]
+    },
+    {
+      "gid": 355,
+      "source_glyph": "registered",
+      "unicodes": [
+        "U+00AE"
+      ]
+    },
+    {
+      "gid": 356,
+      "source_glyph": "trademark",
+      "unicodes": [
+        "U+2122"
+      ]
+    },
+    {
+      "gid": 357,
+      "source_glyph": "at",
+      "unicodes": [
+        "U+0040"
+      ]
+    },
+    {
+      "gid": 358,
+      "source_glyph": "numbersign",
+      "unicodes": [
+        "U+0023"
+      ]
+    },
+    {
+      "gid": 359,
+      "source_glyph": "one.u",
+      "unicodes": [
+        "U+00B9"
+      ]
+    },
+    {
+      "gid": 360,
+      "source_glyph": "two.u",
+      "unicodes": [
+        "U+00B2"
+      ]
+    },
+    {
+      "gid": 361,
+      "source_glyph": "three.u",
+      "unicodes": [
+        "U+00B3"
+      ]
+    },
+    {
+      "gid": 362,
+      "source_glyph": "zero.d",
+      "unicodes": []
+    },
+    {
+      "gid": 363,
+      "source_glyph": "one.d",
+      "unicodes": []
+    },
+    {
+      "gid": 364,
+      "source_glyph": "two.d",
+      "unicodes": []
+    },
+    {
+      "gid": 365,
+      "source_glyph": "three.d",
+      "unicodes": []
+    },
+    {
+      "gid": 366,
+      "source_glyph": "four.d",
+      "unicodes": []
+    },
+    {
+      "gid": 367,
+      "source_glyph": "five.d",
+      "unicodes": []
+    },
+    {
+      "gid": 368,
+      "source_glyph": "six.d",
+      "unicodes": []
+    },
+    {
+      "gid": 369,
+      "source_glyph": "seven.d",
+      "unicodes": []
+    },
+    {
+      "gid": 370,
+      "source_glyph": "eight.d",
+      "unicodes": []
+    },
+    {
+      "gid": 371,
+      "source_glyph": "nine.d",
+      "unicodes": []
+    },
+    {
+      "gid": 372,
+      "source_glyph": "parenleft.d",
+      "unicodes": []
+    },
+    {
+      "gid": 373,
+      "source_glyph": "parenright.d",
+      "unicodes": []
+    },
+    {
+      "gid": 374,
+      "source_glyph": "period.d",
+      "unicodes": []
+    },
+    {
+      "gid": 375,
+      "source_glyph": "comma.d",
+      "unicodes": []
+    },
+    {
+      "gid": 376,
+      "source_glyph": "zero.n",
+      "unicodes": []
+    },
+    {
+      "gid": 377,
+      "source_glyph": "one.n",
+      "unicodes": []
+    },
+    {
+      "gid": 378,
+      "source_glyph": "two.n",
+      "unicodes": []
+    },
+    {
+      "gid": 379,
+      "source_glyph": "three.n",
+      "unicodes": []
+    },
+    {
+      "gid": 380,
+      "source_glyph": "four.n",
+      "unicodes": []
+    },
+    {
+      "gid": 381,
+      "source_glyph": "five.n",
+      "unicodes": []
+    },
+    {
+      "gid": 382,
+      "source_glyph": "six.n",
+      "unicodes": []
+    },
+    {
+      "gid": 383,
+      "source_glyph": "seven.n",
+      "unicodes": []
+    },
+    {
+      "gid": 384,
+      "source_glyph": "eight.n",
+      "unicodes": []
+    },
+    {
+      "gid": 385,
+      "source_glyph": "nine.n",
+      "unicodes": []
+    },
+    {
+      "gid": 386,
+      "source_glyph": "parenleft.n",
+      "unicodes": []
+    },
+    {
+      "gid": 387,
+      "source_glyph": "parenright.n",
+      "unicodes": []
+    },
+    {
+      "gid": 388,
+      "source_glyph": "period.n",
+      "unicodes": []
+    },
+    {
+      "gid": 389,
+      "source_glyph": "comma.n",
+      "unicodes": []
+    },
+    {
+      "gid": 390,
+      "source_glyph": "ordfeminine",
+      "unicodes": [
+        "U+00AA"
+      ]
+    },
+    {
+      "gid": 391,
+      "source_glyph": "ordmasculine",
+      "unicodes": [
+        "U+00BA"
+      ]
+    },
+    {
+      "gid": 392,
+      "source_glyph": "a.u",
+      "unicodes": []
+    },
+    {
+      "gid": 393,
+      "source_glyph": "o.u",
+      "unicodes": []
+    },
+    {
+      "gid": 394,
+      "source_glyph": "currency",
+      "unicodes": [
+        "U+00A4"
+      ]
+    },
+    {
+      "gid": 395,
+      "source_glyph": "dollar",
+      "unicodes": [
+        "U+0024"
+      ]
+    },
+    {
+      "gid": 396,
+      "source_glyph": "sterling",
+      "unicodes": [
+        "U+00A3"
+      ]
+    },
+    {
+      "gid": 397,
+      "source_glyph": "yen",
+      "unicodes": [
+        "U+00A5"
+      ]
+    },
+    {
+      "gid": 398,
+      "source_glyph": "Euro",
+      "unicodes": [
+        "U+20AC"
+      ]
+    },
+    {
+      "gid": 399,
+      "source_glyph": "cent",
+      "unicodes": [
+        "U+00A2"
+      ]
+    },
+    {
+      "gid": 400,
+      "source_glyph": "fraction",
+      "unicodes": [
+        "U+2044"
+      ]
+    },
+    {
+      "gid": 401,
+      "source_glyph": "slash.frac",
+      "unicodes": []
+    },
+    {
+      "gid": 402,
+      "source_glyph": "percent",
+      "unicodes": [
+        "U+0025"
+      ]
+    },
+    {
+      "gid": 403,
+      "source_glyph": "perthousand",
+      "unicodes": [
+        "U+2030"
+      ]
+    },
+    {
+      "gid": 404,
+      "source_glyph": "uni2031",
+      "unicodes": [
+        "U+2031"
+      ]
+    },
+    {
+      "gid": 405,
+      "source_glyph": "onequarter",
+      "unicodes": [
+        "U+00BC"
+      ]
+    },
+    {
+      "gid": 406,
+      "source_glyph": "onehalf",
+      "unicodes": [
+        "U+00BD"
+      ]
+    },
+    {
+      "gid": 407,
+      "source_glyph": "threequarters",
+      "unicodes": [
+        "U+00BE"
+      ]
+    },
+    {
+      "gid": 408,
+      "source_glyph": "plus",
+      "unicodes": [
+        "U+002B"
+      ]
+    },
+    {
+      "gid": 409,
+      "source_glyph": "minus",
+      "unicodes": []
+    },
+    {
+      "gid": 410,
+      "source_glyph": "multiply",
+      "unicodes": [
+        "U+00D7"
+      ]
+    },
+    {
+      "gid": 411,
+      "source_glyph": "divide",
+      "unicodes": [
+        "U+00F7"
+      ]
+    },
+    {
+      "gid": 412,
+      "source_glyph": "equal",
+      "unicodes": [
+        "U+003D"
+      ]
+    },
+    {
+      "gid": 413,
+      "source_glyph": "less",
+      "unicodes": [
+        "U+003C"
+      ]
+    },
+    {
+      "gid": 414,
+      "source_glyph": "greater",
+      "unicodes": [
+        "U+003E"
+      ]
+    },
+    {
+      "gid": 415,
+      "source_glyph": "plusminus",
+      "unicodes": [
+        "U+00B1"
+      ]
+    },
+    {
+      "gid": 416,
+      "source_glyph": "asciicircum",
+      "unicodes": [
+        "U+005E"
+      ]
+    },
+    {
+      "gid": 417,
+      "source_glyph": "asciitilde",
+      "unicodes": [
+        "U+007E"
+      ]
+    },
+    {
+      "gid": 418,
+      "source_glyph": "logicalnot",
+      "unicodes": [
+        "U+00AC"
+      ]
+    },
+    {
+      "gid": 419,
+      "source_glyph": "degree",
+      "unicodes": [
+        "U+00B0"
+      ]
+    },
+    {
+      "gid": 420,
+      "source_glyph": "uni2032",
+      "unicodes": [
+        "U+2032"
+      ]
+    },
+    {
+      "gid": 421,
+      "source_glyph": "uni2033",
+      "unicodes": [
+        "U+2033"
+      ]
+    },
+    {
+      "gid": 422,
+      "source_glyph": "uni2035",
+      "unicodes": [
+        "U+2035"
+      ]
+    },
+    {
+      "gid": 423,
+      "source_glyph": "grave",
+      "unicodes": [
+        "U+0060"
+      ]
+    },
+    {
+      "gid": 424,
+      "source_glyph": "acute",
+      "unicodes": [
+        "U+00B4"
+      ]
+    },
+    {
+      "gid": 425,
+      "source_glyph": "dieresis",
+      "unicodes": [
+        "U+00A8"
+      ]
+    },
+    {
+      "gid": 426,
+      "source_glyph": "macron",
+      "unicodes": [
+        "U+00AF"
+      ]
+    },
+    {
+      "gid": 427,
+      "source_glyph": "cedilla",
+      "unicodes": [
+        "U+00B8"
+      ]
+    },
+    {
+      "gid": 428,
+      "source_glyph": "uni02BC",
+      "unicodes": []
+    },
+    {
+      "gid": 429,
+      "source_glyph": "uni0300",
+      "unicodes": [
+        "U+0300"
+      ]
+    },
+    {
+      "gid": 430,
+      "source_glyph": "uni0300.c",
+      "unicodes": []
+    },
+    {
+      "gid": 431,
+      "source_glyph": "uni0300.g",
+      "unicodes": [
+        "U+0340"
+      ]
+    },
+    {
+      "gid": 432,
+      "source_glyph": "uni0301",
+      "unicodes": [
+        "U+0301"
+      ]
+    },
+    {
+      "gid": 433,
+      "source_glyph": "uni0301.c",
+      "unicodes": []
+    },
+    {
+      "gid": 434,
+      "source_glyph": "uni0301.g",
+      "unicodes": []
+    },
+    {
+      "gid": 435,
+      "source_glyph": "uni0302",
+      "unicodes": [
+        "U+0302"
+      ]
+    },
+    {
+      "gid": 436,
+      "source_glyph": "uni0302.c",
+      "unicodes": []
+    },
+    {
+      "gid": 437,
+      "source_glyph": "uni0303",
+      "unicodes": [
+        "U+0303"
+      ]
+    },
+    {
+      "gid": 438,
+      "source_glyph": "uni0303.c",
+      "unicodes": []
+    },
+    {
+      "gid": 439,
+      "source_glyph": "uni0304",
+      "unicodes": [
+        "U+0304"
+      ]
+    },
+    {
+      "gid": 440,
+      "source_glyph": "uni0304.c",
+      "unicodes": []
+    },
+    {
+      "gid": 441,
+      "source_glyph": "uni0305",
+      "unicodes": [
+        "U+0305"
+      ]
+    },
+    {
+      "gid": 442,
+      "source_glyph": "uni0305.c",
+      "unicodes": []
+    },
+    {
+      "gid": 443,
+      "source_glyph": "uni0306",
+      "unicodes": [
+        "U+0306"
+      ]
+    },
+    {
+      "gid": 444,
+      "source_glyph": "uni0306.c",
+      "unicodes": []
+    },
+    {
+      "gid": 445,
+      "source_glyph": "uni0306.k",
+      "unicodes": []
+    },
+    {
+      "gid": 446,
+      "source_glyph": "uni0306.K",
+      "unicodes": []
+    },
+    {
+      "gid": 447,
+      "source_glyph": "uni0307",
+      "unicodes": [
+        "U+0307"
+      ]
+    },
+    {
+      "gid": 448,
+      "source_glyph": "uni0307.c",
+      "unicodes": []
+    },
+    {
+      "gid": 449,
+      "source_glyph": "uni0308",
+      "unicodes": [
+        "U+0308"
+      ]
+    },
+    {
+      "gid": 450,
+      "source_glyph": "uni0308.c",
+      "unicodes": []
+    },
+    {
+      "gid": 451,
+      "source_glyph": "uni0309",
+      "unicodes": [
+        "U+0309"
+      ]
+    },
+    {
+      "gid": 452,
+      "source_glyph": "uni0309.c",
+      "unicodes": []
+    },
+    {
+      "gid": 453,
+      "source_glyph": "uni030A",
+      "unicodes": [
+        "U+030A"
+      ]
+    },
+    {
+      "gid": 454,
+      "source_glyph": "uni030A.c",
+      "unicodes": []
+    },
+    {
+      "gid": 455,
+      "source_glyph": "uni030B",
+      "unicodes": [
+        "U+030B"
+      ]
+    },
+    {
+      "gid": 456,
+      "source_glyph": "uni030B.c",
+      "unicodes": []
+    },
+    {
+      "gid": 457,
+      "source_glyph": "uni030C",
+      "unicodes": [
+        "U+030C"
+      ]
+    },
+    {
+      "gid": 458,
+      "source_glyph": "uni030C.a",
+      "unicodes": []
+    },
+    {
+      "gid": 459,
+      "source_glyph": "uni030C.c",
+      "unicodes": []
+    },
+    {
+      "gid": 460,
+      "source_glyph": "uni030D",
+      "unicodes": [
+        "U+030D"
+      ]
+    },
+    {
+      "gid": 461,
+      "source_glyph": "uni030D.c",
+      "unicodes": []
+    },
+    {
+      "gid": 462,
+      "source_glyph": "uni030F",
+      "unicodes": [
+        "U+030F"
+      ]
+    },
+    {
+      "gid": 463,
+      "source_glyph": "uni030F.c",
+      "unicodes": []
+    },
+    {
+      "gid": 464,
+      "source_glyph": "uni0310",
+      "unicodes": [
+        "U+0310"
+      ]
+    },
+    {
+      "gid": 465,
+      "source_glyph": "uni0310.c",
+      "unicodes": []
+    },
+    {
+      "gid": 466,
+      "source_glyph": "uni0311",
+      "unicodes": [
+        "U+0311"
+      ]
+    },
+    {
+      "gid": 467,
+      "source_glyph": "uni0311.c",
+      "unicodes": []
+    },
+    {
+      "gid": 468,
+      "source_glyph": "uni0312",
+      "unicodes": [
+        "U+0312"
+      ]
+    },
+    {
+      "gid": 469,
+      "source_glyph": "uni0312.c",
+      "unicodes": []
+    },
+    {
+      "gid": 470,
+      "source_glyph": "uni0312.g",
+      "unicodes": []
+    },
+    {
+      "gid": 471,
+      "source_glyph": "uni0313",
+      "unicodes": [
+        "U+0313"
+      ]
+    },
+    {
+      "gid": 472,
+      "source_glyph": "uni0313.c",
+      "unicodes": []
+    },
+    {
+      "gid": 473,
+      "source_glyph": "uni0313.g",
+      "unicodes": []
+    },
+    {
+      "gid": 474,
+      "source_glyph": "uni0315",
+      "unicodes": [
+        "U+0315"
+      ]
+    },
+    {
+      "gid": 475,
+      "source_glyph": "uni0315.c",
+      "unicodes": []
+    },
+    {
+      "gid": 476,
+      "source_glyph": "uni0318",
+      "unicodes": [
+        "U+0318"
+      ]
+    },
+    {
+      "gid": 477,
+      "source_glyph": "uni0319",
+      "unicodes": [
+        "U+0319"
+      ]
+    },
+    {
+      "gid": 478,
+      "source_glyph": "uni031A",
+      "unicodes": [
+        "U+031A"
+      ]
+    },
+    {
+      "gid": 479,
+      "source_glyph": "uni031B",
+      "unicodes": [
+        "U+031B"
+      ]
+    },
+    {
+      "gid": 480,
+      "source_glyph": "uni031C",
+      "unicodes": [
+        "U+031C"
+      ]
+    },
+    {
+      "gid": 481,
+      "source_glyph": "uni031D",
+      "unicodes": [
+        "U+031D"
+      ]
+    },
+    {
+      "gid": 482,
+      "source_glyph": "uni031E",
+      "unicodes": [
+        "U+031E"
+      ]
+    },
+    {
+      "gid": 483,
+      "source_glyph": "uni031F",
+      "unicodes": [
+        "U+031F"
+      ]
+    },
+    {
+      "gid": 484,
+      "source_glyph": "uni0320",
+      "unicodes": [
+        "U+0320"
+      ]
+    },
+    {
+      "gid": 485,
+      "source_glyph": "uni0323",
+      "unicodes": [
+        "U+0323"
+      ]
+    },
+    {
+      "gid": 486,
+      "source_glyph": "uni0324",
+      "unicodes": [
+        "U+0324"
+      ]
+    },
+    {
+      "gid": 487,
+      "source_glyph": "uni0325",
+      "unicodes": [
+        "U+0325"
+      ]
+    },
+    {
+      "gid": 488,
+      "source_glyph": "uni0326",
+      "unicodes": [
+        "U+0326"
+      ]
+    },
+    {
+      "gid": 489,
+      "source_glyph": "uni0326.a",
+      "unicodes": []
+    },
+    {
+      "gid": 490,
+      "source_glyph": "uni0327",
+      "unicodes": [
+        "U+0327"
+      ]
+    },
+    {
+      "gid": 491,
+      "source_glyph": "uni0327.c",
+      "unicodes": []
+    },
+    {
+      "gid": 492,
+      "source_glyph": "uni0328",
+      "unicodes": [
+        "U+0328"
+      ]
+    },
+    {
+      "gid": 493,
+      "source_glyph": "uni0328.c",
+      "unicodes": []
+    },
+    {
+      "gid": 494,
+      "source_glyph": "uni0329",
+      "unicodes": [
+        "U+0329"
+      ]
+    },
+    {
+      "gid": 495,
+      "source_glyph": "uni032A",
+      "unicodes": [
+        "U+032A"
+      ]
+    },
+    {
+      "gid": 496,
+      "source_glyph": "uni032C",
+      "unicodes": [
+        "U+032C"
+      ]
+    },
+    {
+      "gid": 497,
+      "source_glyph": "uni032E",
+      "unicodes": [
+        "U+032E"
+      ]
+    },
+    {
+      "gid": 498,
+      "source_glyph": "uni032F",
+      "unicodes": [
+        "U+032F"
+      ]
+    },
+    {
+      "gid": 499,
+      "source_glyph": "uni0330",
+      "unicodes": [
+        "U+0330"
+      ]
+    },
+    {
+      "gid": 500,
+      "source_glyph": "uni0331",
+      "unicodes": [
+        "U+0331"
+      ]
+    },
+    {
+      "gid": 501,
+      "source_glyph": "uni0332",
+      "unicodes": [
+        "U+0332"
+      ]
+    },
+    {
+      "gid": 502,
+      "source_glyph": "uni0334",
+      "unicodes": [
+        "U+0334"
+      ]
+    },
+    {
+      "gid": 503,
+      "source_glyph": "uni0339",
+      "unicodes": [
+        "U+0339"
+      ]
+    },
+    {
+      "gid": 504,
+      "source_glyph": "uni033A",
+      "unicodes": [
+        "U+033A"
+      ]
+    },
+    {
+      "gid": 505,
+      "source_glyph": "uni033B",
+      "unicodes": [
+        "U+033B"
+      ]
+    },
+    {
+      "gid": 506,
+      "source_glyph": "uni033C",
+      "unicodes": [
+        "U+033C"
+      ]
+    },
+    {
+      "gid": 507,
+      "source_glyph": "uni033D",
+      "unicodes": [
+        "U+033D"
+      ]
+    },
+    {
+      "gid": 508,
+      "source_glyph": "uni0342",
+      "unicodes": [
+        "U+0342"
+      ]
+    },
+    {
+      "gid": 509,
+      "source_glyph": "uni0342.c",
+      "unicodes": []
+    },
+    {
+      "gid": 510,
+      "source_glyph": "uni0343",
+      "unicodes": [
+        "U+0343"
+      ]
+    },
+    {
+      "gid": 511,
+      "source_glyph": "uni0344",
+      "unicodes": [
+        "U+0344"
+      ]
+    },
+    {
+      "gid": 512,
+      "source_glyph": "uni0345",
+      "unicodes": [
+        "U+0345"
+      ]
+    },
+    {
+      "gid": 513,
+      "source_glyph": "uni0357",
+      "unicodes": [
+        "U+0357"
+      ]
+    },
+    {
+      "gid": 514,
+      "source_glyph": "uni0357.c",
+      "unicodes": []
+    },
+    {
+      "gid": 515,
+      "source_glyph": "uni0358",
+      "unicodes": [
+        "U+0358"
+      ]
+    },
+    {
+      "gid": 516,
+      "source_glyph": "uni0358.c",
+      "unicodes": []
+    },
+    {
+      "gid": 517,
+      "source_glyph": "uni035C",
+      "unicodes": [
+        "U+035C"
+      ]
+    },
+    {
+      "gid": 518,
+      "source_glyph": "uni035E",
+      "unicodes": [
+        "U+035E"
+      ]
+    },
+    {
+      "gid": 519,
+      "source_glyph": "uni035F",
+      "unicodes": [
+        "U+035F"
+      ]
+    },
+    {
+      "gid": 520,
+      "source_glyph": "uni0361",
+      "unicodes": [
+        "U+0361"
+      ]
+    },
+    {
+      "gid": 521,
+      "source_glyph": "uni035E.a",
+      "unicodes": []
+    },
+    {
+      "gid": 522,
+      "source_glyph": "uni0361.a",
+      "unicodes": []
+    },
+    {
+      "gid": 523,
+      "source_glyph": "uni0337",
+      "unicodes": [
+        "U+0337"
+      ]
+    },
+    {
+      "gid": 524,
+      "source_glyph": "uni0338",
+      "unicodes": [
+        "U+0338"
+      ]
+    },
+    {
+      "gid": 525,
+      "source_glyph": "uni03020300",
+      "unicodes": []
+    },
+    {
+      "gid": 526,
+      "source_glyph": "uni03020300.c",
+      "unicodes": []
+    },
+    {
+      "gid": 527,
+      "source_glyph": "uni03020301",
+      "unicodes": []
+    },
+    {
+      "gid": 528,
+      "source_glyph": "uni03020301.c",
+      "unicodes": []
+    },
+    {
+      "gid": 529,
+      "source_glyph": "uni03020303",
+      "unicodes": []
+    },
+    {
+      "gid": 530,
+      "source_glyph": "uni03020303.c",
+      "unicodes": []
+    },
+    {
+      "gid": 531,
+      "source_glyph": "uni03020304",
+      "unicodes": []
+    },
+    {
+      "gid": 532,
+      "source_glyph": "uni03020304.c",
+      "unicodes": []
+    },
+    {
+      "gid": 533,
+      "source_glyph": "uni03020306",
+      "unicodes": []
+    },
+    {
+      "gid": 534,
+      "source_glyph": "uni03020306.c",
+      "unicodes": []
+    },
+    {
+      "gid": 535,
+      "source_glyph": "uni03020309",
+      "unicodes": []
+    },
+    {
+      "gid": 536,
+      "source_glyph": "uni03020309.c",
+      "unicodes": []
+    },
+    {
+      "gid": 537,
+      "source_glyph": "uni0302030C",
+      "unicodes": []
+    },
+    {
+      "gid": 538,
+      "source_glyph": "uni0302030C.c",
+      "unicodes": []
+    },
+    {
+      "gid": 539,
+      "source_glyph": "uni03040300",
+      "unicodes": []
+    },
+    {
+      "gid": 540,
+      "source_glyph": "uni03040300.c",
+      "unicodes": []
+    },
+    {
+      "gid": 541,
+      "source_glyph": "uni03040301",
+      "unicodes": []
+    },
+    {
+      "gid": 542,
+      "source_glyph": "uni03040301.c",
+      "unicodes": []
+    },
+    {
+      "gid": 543,
+      "source_glyph": "uni03060300",
+      "unicodes": []
+    },
+    {
+      "gid": 544,
+      "source_glyph": "uni03060300.c",
+      "unicodes": []
+    },
+    {
+      "gid": 545,
+      "source_glyph": "uni03060301",
+      "unicodes": []
+    },
+    {
+      "gid": 546,
+      "source_glyph": "uni03060301.c",
+      "unicodes": []
+    },
+    {
+      "gid": 547,
+      "source_glyph": "uni03060303",
+      "unicodes": []
+    },
+    {
+      "gid": 548,
+      "source_glyph": "uni03060303.c",
+      "unicodes": []
+    },
+    {
+      "gid": 549,
+      "source_glyph": "uni03060309",
+      "unicodes": []
+    },
+    {
+      "gid": 550,
+      "source_glyph": "uni03060309.c",
+      "unicodes": []
+    },
+    {
+      "gid": 551,
+      "source_glyph": "uni03080300",
+      "unicodes": []
+    },
+    {
+      "gid": 552,
+      "source_glyph": "uni03080300.c",
+      "unicodes": []
+    },
+    {
+      "gid": 553,
+      "source_glyph": "uni03080300.g",
+      "unicodes": []
+    },
+    {
+      "gid": 554,
+      "source_glyph": "uni03080301",
+      "unicodes": []
+    },
+    {
+      "gid": 555,
+      "source_glyph": "uni03080301.c",
+      "unicodes": []
+    },
+    {
+      "gid": 556,
+      "source_glyph": "uni03080303",
+      "unicodes": []
+    },
+    {
+      "gid": 557,
+      "source_glyph": "uni03080304",
+      "unicodes": []
+    },
+    {
+      "gid": 558,
+      "source_glyph": "uni03080304.c",
+      "unicodes": []
+    },
+    {
+      "gid": 559,
+      "source_glyph": "uni0308030C",
+      "unicodes": []
+    },
+    {
+      "gid": 560,
+      "source_glyph": "uni0308030C.c",
+      "unicodes": []
+    },
+    {
+      "gid": 561,
+      "source_glyph": "uni030A0301",
+      "unicodes": []
+    },
+    {
+      "gid": 562,
+      "source_glyph": "uni030A0301.c",
+      "unicodes": []
+    },
+    {
+      "gid": 563,
+      "source_glyph": "uni030C0307",
+      "unicodes": []
+    },
+    {
+      "gid": 564,
+      "source_glyph": "uni030C0307.c",
+      "unicodes": []
+    },
+    {
+      "gid": 565,
+      "source_glyph": "uni030C0313",
+      "unicodes": []
+    },
+    {
+      "gid": 566,
+      "source_glyph": "uni030C0313.c",
+      "unicodes": []
+    },
+    {
+      "gid": 567,
+      "source_glyph": "uni03120300",
+      "unicodes": []
+    },
+    {
+      "gid": 568,
+      "source_glyph": "uni03120301",
+      "unicodes": []
+    },
+    {
+      "gid": 569,
+      "source_glyph": "uni03120303",
+      "unicodes": []
+    },
+    {
+      "gid": 570,
+      "source_glyph": "uni03130300",
+      "unicodes": []
+    },
+    {
+      "gid": 571,
+      "source_glyph": "uni03130301",
+      "unicodes": []
+    },
+    {
+      "gid": 572,
+      "source_glyph": "uni03130303",
+      "unicodes": []
+    },
+    {
+      "gid": 573,
+      "source_glyph": "uni034F",
+      "unicodes": [
+        "U+034F"
+      ]
+    },
+    {
+      "gid": 574,
+      "source_glyph": "uni2007",
+      "unicodes": [
+        "U+2007"
+      ]
+    },
+    {
+      "gid": 575,
+      "source_glyph": "uni2009",
+      "unicodes": [
+        "U+2009"
+      ]
+    },
+    {
+      "gid": 576,
+      "source_glyph": "uni200A",
+      "unicodes": [
+        "U+200A"
+      ]
+    },
+    {
+      "gid": 577,
+      "source_glyph": "uni200B",
+      "unicodes": [
+        "U+200B"
+      ]
+    },
+    {
+      "gid": 578,
+      "source_glyph": "uni202F",
+      "unicodes": [
+        "U+202F"
+      ]
+    },
+    {
+      "gid": 579,
+      "source_glyph": "space.frac",
+      "unicodes": []
+    }
+  ],
+  "tables": [
+    "BASE",
+    "GDEF",
+    "GPOS",
+    "GSUB",
+    "OS/2",
+    "cmap",
+    "glyf",
+    "head",
+    "hhea",
+    "hmtx",
+    "loca",
+    "maxp",
+    "name",
+    "post"
+  ],
+  "layout_features": {
+    "GPOS": [
+      "kern",
+      "mark",
+      "mkmk"
+    ],
+    "GSUB": [
+      "ccmp",
+      "dnom",
+      "frac",
+      "liga",
+      "locl",
+      "numr"
+    ]
+  },
+  "metrics": {
+    "units_per_em": 1000,
+    "space_advance": 200,
+    "hhea": [
+      1000,
+      -326,
+      0
+    ],
+    "typo": [
+      1000,
+      -326,
+      0
+    ]
+  },
+  "validation": {
+    "shaping_comparisons": 19782,
+    "languages": [
+      "en",
+      "de"
+    ],
+    "horizontal_and_vertical_metrics_unchanged": true,
+    "glyph_outlines_unchanged": true
+  },
+  "budget": {
+    "asset_target_bytes": 22528,
+    "existing_emitted_bytes_assumption": 105632,
+    "emitted_ceiling_bytes": 131072,
+    "combined_bytes_at_assumed_baseline": 128064
+  }
+}

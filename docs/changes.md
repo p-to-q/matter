@@ -17,6 +17,76 @@ Forecloses: what this makes harder or impossible
 
 ---
 
+## 2026-12-04 — the Latin local identity shares the material face
+
+Changed: the bottom index identity uses Source Sans 3 Regular at 14px in
+English and German. CJK identities, directory/navigation labels, rename and
+search fields, settings and the durability line retain their existing typography.
+
+Why: the local name is a quiet signature beside material, while the directory
+remains a stable navigation instrument.
+
+Forecloses: treating every piece of sidebar text as one font role or adding a
+separate downloaded weight for the name.
+
+## 2026-12-04 — Latin material uses Source Sans 3 Regular
+
+Changed: canonical material text and its split projection share a self-hosted,
+static weight-400 Latin subset. English and German use the same face. Controls
+and other interface text keep their existing typography. Characters outside the
+Latin subset keep the original material fallback; covered shared punctuation
+(including curly quotes, em dash and ellipsis) uses Source in every language.
+Mixed-font baselines follow the browser and are remeasured on font settlement.
+Sliced inline decoration keeps wrapped Latin selections aligned without adding
+a permanent element to each material node. Transient labels resolve the same
+responsive size token as text and projection, including after font failure and
+viewport changes.
+
+Why: make Latin material calmer to read while keeping selection, measured layout,
+and mixed-script material on their existing rendering and geometry owners.
+
+Forecloses: a global font replacement, per-language typography preferences, and
+font state entering the material document or command history. The original
+128 KiB emitted-font ceiling remains unchanged.
+
+## 2026-12-01 — ambiguous Model API saves reconcile before retry
+
+Changed: an unreadable Save response or invalid success body remains visibly
+unconfirmed and leaves the draft for a later read-only status check; uncertain
+Remove outcomes also stay distinct, while protocol-valid application errors
+remain direct failures.
+
+Why: a proxy can lose the response after the origin has sealed a credential,
+so treating every non-JSON 5xx as an ordinary failure can invite an unsafe
+blind retry.
+
+Forecloses: claiming an ambiguous Save succeeded, or silently replaying the
+provider verification to find out.
+
+## 2026-11-30 — production build uses the audited Next patch
+
+Changed: Next.js and its matching ESLint config are updated to `16.4.6`, the
+non-major fix available for the audited vulnerable range.
+
+Why: the production build stopped at its security gate, and the package audit
+confirmed that the installed Next version had a published fix.
+
+Forecloses: shipping this change from the previously vulnerable Next patch.
+
+## 2026-11-30 — Model API examples cannot look like saved credentials
+
+Changed: the endpoint hint uses the reserved `.example` domain, the key field
+has a localized paste instruction, and timeout feedback follows the operation:
+Test reports an incomplete check, Save preserves the draft and says persistence
+is unconfirmed, status reads stay distinct, and Remove reports its own outcome.
+
+Why: realistic-looking placeholders are easy to mistake for entered settings,
+and a gateway 504 does not identify which layer timed out or whether a mutation
+completed.
+
+Forecloses: live-looking hosts or key-shaped text as form hints, treating every
+504 as a provider-check timeout, and presenting an uncertain Save as successful.
+
 ## 2026-11-02 — passage controls follow bounded camera zoom
 
 Changed: the local action carrier, glyphs, padding and fog follow camera zoom.

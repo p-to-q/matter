@@ -331,15 +331,16 @@ removal marker. The lease, receipt, and removal mechanics are in
 [`protocol.md`](protocol.md#user-provider-session-provider-session4).
 
 A verified lease is a provider choice, never product authorization. On the
-already-public repair, label, and Inquiry surfaces it stays usable even when
-Matter's managed provider is disabled: an available model action sends its
-bounded material to the chosen endpoint first, managed candidates remain
-fallback, and a repeatedly failing user candidate briefly yields to a healthy
-managed one instead of spending every action's first attempt. A closed product
-action does not become public because a key is present. Elastic and Text Swap
-are public, but their managed adapters stay off; without a valid user lease
-they fail as unavailable without borrowing a managed candidate or weakening
-either material contract.
+Branch, repair, label, and Inquiry surfaces it stays usable even when Matter's
+managed provider is disabled: an available model action sends its bounded
+material to the chosen endpoint first, managed candidates remain fallback, and
+a repeatedly failing user candidate briefly yields to a healthy managed one
+instead of spending every action's first attempt. The Branch presentation entry
+remains controlled by its Preview build flag. A closed product action does not
+become public because a key is present. Elastic and Text Swap are public, but
+their managed adapters stay off; without a valid user lease they fail as
+unavailable without borrowing a managed candidate or weakening either material
+contract.
 
 ## The handle stays with the person
 
