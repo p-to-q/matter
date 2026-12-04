@@ -120,7 +120,17 @@ network. It writes only the derived font, exact license copy and coverage
 manifest. It rejects changed inputs or tool versions and an oversized result.
 Use the same command with `--check` to rebuild in memory, verify all output
 bytes and write nothing. `--output-dir` and `--coverage` allow an isolated
-rebuild. Every build reopens the compressed deliverable and checks outlines,
+rebuild. All three output paths must be distinct and must not alias either input,
+including through symlinks or existing hard links. Both build and `--check` reject
+such aliases before writing any file; the coverage manifest cannot replace the
+font or license and still report successful verification. Run the focused CLI
+safety tests with the same environment:
+
+```sh
+/tmp/matter-material-font-venv/bin/python -B -m unittest discover -s scripts/fonts -p 'test_*.py' -v
+```
+
+Every build reopens the compressed deliverable and checks outlines,
 naming, the static upright flags, full cmap, metrics, and 19,782 HarfBuzz shaping
 comparisons against the full static source instance. Those comparisons include
 every encoded code point, every ASCII letter pair, supported NFD decompositions,
@@ -130,4 +140,9 @@ ligatures, plus explicitly enabled fractions.
 The app loads the subset through `next/font/local` with an explicit Unicode
 range, no automatic Arial fallback and no preload. Material and its split
 projection share the face; the existing interface font variables stay intact.
+`npm run doctor` also verifies the delivered font and license digests against
+the coverage receipt, and compares its character range with the loader's
+literal declaration. This check uses the existing Node/TypeScript tooling;
+Python and the upstream font are required only for a full rebuild. Run the
+focused guard tests with `node --test scripts/check-material-font.test.mjs`.
 Browser acceptance is recorded in `plans/active-tree-material.md`.

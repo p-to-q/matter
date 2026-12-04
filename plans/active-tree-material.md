@@ -85,6 +85,44 @@ the unchanged 396 KiB and 131,072-byte ceilings. This is local acceptance;
 remote checks, merge and actual production delivery need separate receipts.
 
 
+### Font delivery consistency guard — 2026-12-04
+
+```text
+Outcome:    ordinary repository checks reject mismatched font bytes or character declarations
+Boundary:   repository doctor compares the generated font receipt with its asset, license and Next loader
+Invariants: material-only typography and runtime budgets stay fixed; no browser or model state is added
+Proof:      focused Node tests for valid delivery, tampering, missing inputs and mismatched Unicode coverage
+Non-goals:  another font parser, replacing the reproducible Python build, or changing production merge policy
+```
+
+The generated coverage receipt and `next/font/local` Unicode declaration are
+currently compared only during manual acceptance. `npm run doctor` must also
+bind the font bytes and license digest to that receipt and compare its coverage
+with the loader's literal declaration. This is a cheap source-input check;
+actual glyph/shaping proof remains with the pinned rebuild and browser journeys,
+and the production build retains ownership of aggregate resource budgets.
+
+Independent inspection also reproduced a CLI path-collision defect: supplying
+`--coverage` equal to the derived font path let a dictionary replace the font's
+pending bytes with JSON and still report success. Preflight all three outputs
+before building or writing, refuse aliases with either input or another output
+(including symbolic and existing hard links), and keep `--check` read-only.
+Focused CLI tests verify rejected cases leave existing bytes and mtimes intact.
+
+Final focused acceptance: nine Node guard tests pass, including case-insensitive
+CSS descriptor duplication and rejection of an explicit replacement fallback;
+seven CLI output-safety tests pass. The pinned rebuild still reproduces the
+original font, license and coverage receipt byte-for-byte with 19,782 shaping
+comparisons. Independent Chromium inspection confirms child/grandchild 17px
+sizes, canonical/projection geometry parity, ignored accessibility projections,
+and unchanged actual fallback faces for Cyrillic, Greek, Arabic, Hebrew,
+Devanagari, Korean, Chinese and Japanese samples on the review Mac. This is not
+cross-browser qualification. Runtime code and asset bytes did not change in
+this maintenance follow-up, so the preceding full browser/build acceptance
+remains applicable; rerun the focused Node/architecture/artifact checks,
+doctor, docs and lint before pushing.
+
+
 ## Branch API — 2026-11-02
 
 ```text

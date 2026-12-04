@@ -1,5 +1,6 @@
 import { access, glob, readFile, readdir, stat } from "node:fs/promises";
 import { createHash } from "node:crypto";
+import { readMaterialFontProblems } from "./check-material-font.mjs";
 
 const requiredFiles = [
   "README.md",
@@ -43,7 +44,7 @@ for (const file of requiredFiles) {
 
 const packageJson = JSON.parse(await readFile("package.json", "utf8"));
 const config = await readFile("next.config.ts", "utf8");
-const problems = [];
+const problems = await readMaterialFontProblems();
 
 if (missing.length > 0) problems.push(`Missing files: ${missing.join(", ")}`);
 if (packageJson.license !== "UNLICENSED") {

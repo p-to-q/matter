@@ -59,6 +59,11 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def paths_alias(left, right):
+    return left.resolve() == right.resolve() or (
+        left.exists() and right.exists() and left.samefile(right))
+
+
 def unicode_ranges(points):
     ranges = []
     for point in sorted(points):
@@ -263,18 +268,22 @@ def main():
     parser.add_argument("--coverage", type=Path, default=ROOT / "scripts/fonts/material-latin.coverage.json")
     parser.add_argument("--check", action="store_true", help="Rebuild in memory and compare; write nothing")
     args = parser.parse_args()
+    paths = [args.output_dir / FONT_NAME, args.output_dir / LICENSE_NAME, args.coverage]
+    # Validate before combining paths with bytes: a dict would silently lose aliases.
+    for index, path in enumerate(paths):
+        require(not any(paths_alias(path, source) for source in (args.source, args.license)),
+                "Refusing to overwrite an original input")
+        for other in paths[:index]:
+            require(not paths_alias(path, other),
+                    f"Output paths must be distinct: {path} and {other}")
     license_bytes = args.license.read_bytes()
     output, coverage, comparisons = build(args.source.read_bytes(), license_bytes)
-    files = {args.output_dir / FONT_NAME: output, args.output_dir / LICENSE_NAME: license_bytes,
-             args.coverage: coverage}
-    for path in files:
-        require(path.resolve() not in {args.source.resolve(), args.license.resolve()},
-                "Refusing to overwrite an original input")
+    files = zip(paths, (output, license_bytes, coverage))
     if args.check:
-        for path, data in files.items():
+        for path, data in files:
             require(path.read_bytes() == data, f"Reproduction mismatch: {path.name}")
     else:
-        for path, data in files.items():
+        for path, data in files:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
     print(f"{'Verified' if args.check else 'Built'} {FONT_NAME}: {len(output)} bytes; "
